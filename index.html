@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHÒNG THOÁT HIỂM & ĐỀ THI CUỐI KÌ 1 TOÁN 11 – THPT MARIE CURIE (MÃ 111 – KHÓA 90 PHÚT)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Cấu hình MathJax hiển thị công thức toán học chuẩn LaTeX -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true,
+        },
+        options: {
+          renderActions: {
+            addMenu: []
+          }
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --panel-bg: #161a22;
+            --accent-green: #00ff66;
+            --accent-red: #ff3333;
+            --accent-blue: #00ccff;
+            --text-main: #f0f4f8;
+            --text-muted: #8a99ad;
+            --er-border-color: #2a313d;
+            --glow-green: 0 0 15px rgba(0, 255, 102, 0.4);
+            --glow-red: 0 0 15px rgba(255, 51, 51, 0.4);
+            --glow-blue: 0 0 15px rgba(0, 204, 255, 0.4);
+            
+            --primary-color: #123B75;
+            --secondary-color: #F5B400;
+            --background-color: #F7FAFF;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* KHÓA BÔI ĐEN COPY VĂN BẢN CHỐNG GIAN LẬN */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-user-select: none; 
+            -moz-user-select: none; 
+            -ms-user-select: none; 
+            user-select: none; 
+        }
+        input[type="text"], input[type="number"] {
+            -webkit-user-select: auto;
+            -moz-user-select: auto;
+            -ms-user-select: auto;
+            user-select: auto;
+        }
+
+        body { margin: 0; padding: 0; overflow-x: hidden; }
+
+        /* ---------------------------------------------------
+           HỘP THOẠI THÔNG BÁO / XÁC NHẬN TÙY CHỈNH (MODAL)
+        ----------------------------------------------------- */
+        #custom-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #custom-modal-box {
+            background: #ffffff;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            border-radius: 12px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+            border-top: 5px solid var(--primary-color);
+            animation: modalPop 0.18s ease-out;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        #custom-modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        #custom-modal-message {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #334155;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+        #custom-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .modal-btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .modal-btn:active { transform: scale(0.97); }
+        .modal-btn-cancel { background: #e2e8f0; color: #334155; }
+        .modal-btn-cancel:hover { background: #cbd5e1; }
+        .modal-btn-ok { background: var(--primary-color); color: #ffffff; }
+        .modal-btn-ok:hover { background: #1e40af; }
+
+        /* ---------------------------------------------------
+           GIAI ĐOẠN 1: CSS PHÒNG THOÁT HIỂM (ESCAPE ROOM)
+        ----------------------------------------------------- */
+        #escape-room-wrapper {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(0, 255, 102, 0.03) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(0, 204, 255, 0.03) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #escape-room-wrapper::before {
+            content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999; background-size: 100% 4px, 6px 100%; pointer-events: none; opacity: 0.4;
+        }
+
+        #escape-room-wrapper header { text-align: center; padding: 20px 10px; border-bottom: 2px solid var(--er-border-color); background-color: rgba(22, 26, 34, 0.8); backdrop-filter: blur(10px); box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5); z-index: 10; }
+        #escape-room-wrapper h1 { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; letter-spacing: 2px; color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.1), var(--glow-green); margin-bottom: 5px; }
+        #escape-room-wrapper h1 span { color: var(--accent-green); }
+        #escape-room-wrapper .subtitle { font-family: 'Share Tech Mono', monospace; font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        #escape-room-wrapper .dashboard { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 1200px; margin: 15px auto; width: 95%; gap: 15px; text-align: center; }
+        #escape-room-wrapper .dash-card { background-color: var(--panel-bg); border: 1px solid var(--er-border-color); padding: 10px 15px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        #escape-room-wrapper .dash-label { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
+        #escape-room-wrapper .dash-value { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--accent-blue); }
+        #score-val { color: #ffcc00; text-shadow: 0 0 10px rgba(255, 204, 0, 0.3); }
+
+        #escape-room-wrapper #progress-container { width: 100%; height: 10px; background-color: #222a36; border-radius: 5px; overflow: hidden; border: 1px solid #3b485c; }
+        #escape-room-wrapper #progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-green)); box-shadow: var(--glow-green); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        #escape-room-wrapper main { flex: 1; max-width: 1200px; width: 95%; margin: 10px auto 40px auto; display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 25px; }
+        @media (max-width: 900px) { #escape-room-wrapper main { grid-template-columns: 1fr; } #escape-room-wrapper .dashboard { grid-template-columns: 1fr; gap: 10px; } }
+
+        #escape-room-wrapper .workspace-panel { background-color: var(--panel-bg); border: 1px solid var(--er-border-color); border-radius: 12px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        #escape-room-wrapper .panel-title { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 700; border-bottom: 1px solid var(--er-border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+        #escape-room-wrapper .locks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        @media (max-width: 550px) { #escape-room-wrapper .locks-grid { grid-template-columns: 1fr; } }
+        #escape-room-wrapper .lock-card { background-color: rgba(13, 15, 18, 0.6); border: 1px solid var(--er-border-color); border-radius: 10px; padding: 15px; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 130px; }
+        #escape-room-wrapper .lock-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); background-color: rgba(0, 204, 255, 0.02); }
+        #escape-room-wrapper .lock-card.active { border-color: var(--accent-blue); box-shadow: var(--glow-blue); background-color: rgba(0, 204, 255, 0.05); }
+        #escape-room-wrapper .lock-card.unlocked { border-color: var(--accent-green); box-shadow: var(--glow-green); background-color: rgba(0, 255, 102, 0.03); }
+
+        #escape-room-wrapper .lock-header { display: flex; justify-content: space-between; align-items: center; }
+        #escape-room-wrapper .lock-name { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.95rem; color: #ffffff; }
+        #escape-room-wrapper .lock-status-badge { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+        #escape-room-wrapper .status-locked { background-color: rgba(255, 51, 51, 0.15); color: var(--accent-red); border: 1px solid rgba(255, 51, 51, 0.3); }
+        #escape-room-wrapper .status-unlocked { background-color: rgba(0, 255, 102, 0.15); color: var(--accent-green); border: 1px solid rgba(0, 255, 102, 0.3); }
+
+        #escape-room-wrapper .lock-icon-container { display: flex; justify-content: center; align-items: center; flex: 1; margin: 10px 0; }
+        #escape-room-wrapper .lock-icon-container svg { width: 40px; height: 40px; fill: var(--text-muted); transition: all 0.3s; }
+        #escape-room-wrapper .lock-card.unlocked .lock-icon-container svg { fill: var(--accent-green); transform: scale(1.1); }
+        #escape-room-wrapper .lock-card.active .lock-icon-container svg { fill: var(--accent-blue); }
+
+        #escape-room-wrapper .clue-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--accent-green); background-color: rgba(0, 255, 102, 0.1); border: 1px dashed var(--accent-green); padding: 3px 6px; border-radius: 4px; text-align: center; margin-top: auto; display: none; }
+        #escape-room-wrapper .lock-card.unlocked .clue-tag { display: block; }
+
+        #escape-room-wrapper .challenge-container { background-color: rgba(13, 15, 18, 0.8); border: 1px solid var(--er-border-color); border-radius: 10px; padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 15px; min-height: 250px; }
+        #escape-room-wrapper .challenge-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--er-border-color); padding-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+        #escape-room-wrapper .challenge-title { font-family: 'Orbitron', sans-serif; font-size: 1.08rem; color: var(--accent-blue); }
+        #escape-room-wrapper .challenge-points { font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; color: #ffcc00; }
+        #escape-room-wrapper .challenge-prompt { font-size: 0.95rem; line-height: 1.65; color: var(--text-main); }
+        #escape-room-wrapper .challenge-prompt em { color: var(--accent-blue); font-style: normal; font-weight: 600; }
+
+        #escape-room-wrapper .input-area { display: flex; gap: 10px; margin-top: auto; }
+        #escape-room-wrapper .text-input { flex: 1; background-color: #0d0f12; border: 1px solid var(--er-border-color); border-radius: 6px; padding: 12px 15px; color: #ffffff; font-size: 1rem; outline: none; transition: all 0.3s; }
+        #escape-room-wrapper .text-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 8px rgba(0, 204, 255, 0.2); }
+        #escape-room-wrapper .btn-submit { background-color: var(--accent-blue); color: #000000; border: none; border-radius: 6px; padding: 0 25px; font-weight: 700; font-family: 'Orbitron', sans-serif; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; text-transform: uppercase; }
+        #escape-room-wrapper .btn-submit:hover { background-color: #33d6ff; box-shadow: var(--glow-blue); }
+
+        #escape-room-wrapper .feedback-box { font-family: 'Share Tech Mono', monospace; padding: 10px 15px; border-radius: 6px; font-size: 0.9rem; display: none; line-height: 1.45; }
+        #escape-room-wrapper .feedback-error { background-color: rgba(255, 51, 51, 0.1); color: #ff8080; border: 1px solid rgba(255, 51, 51, 0.3); }
+        #escape-room-wrapper .feedback-success { background-color: rgba(0, 255, 102, 0.1); color: #80ffaa; border: 1px solid rgba(0, 255, 102, 0.3); }
+
+        #escape-room-wrapper .control-panel-escape { background-color: var(--panel-bg); border: 1px solid var(--er-border-color); border-radius: 12px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 20px; }
+        #escape-room-wrapper .keypad-container { background-color: #0d0f12; border: 2px solid var(--er-border-color); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        #escape-room-wrapper .keypad-screen { background-color: #080a0d; border: 1px solid #202630; width: 100%; height: 60px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 5px; color: #ff3333; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); text-shadow: 0 0 10px rgba(255, 51, 51, 0.5); }
+        #escape-room-wrapper .keypad-screen.success { color: var(--accent-green); text-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
+        #escape-room-wrapper .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 220px; }
+        #escape-room-wrapper .key-btn { background: linear-gradient(135deg, #1f2530, #13171f); border: 1px solid #3b4556; color: #ffffff; font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700; padding: 15px 0; border-radius: 8px; cursor: pointer; transition: all 0.1s; box-shadow: 0 3px 0 #0d1014; }
+        #escape-room-wrapper .key-btn:active { transform: translateY(3px); box-shadow: none; background: #13171f; }
+        #escape-room-wrapper .key-btn.clear { color: var(--accent-red); font-size: 0.9rem; }
+        #escape-room-wrapper .key-btn.enter { color: var(--accent-green); font-size: 0.9rem; }
+
+        #escape-room-wrapper .clues-ledger { background-color: rgba(13, 15, 18, 0.5); border: 1px solid var(--er-border-color); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+        #escape-room-wrapper .clues-ledger-title { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; margin-bottom: 5px; }
+        #escape-room-wrapper .ledger-row { display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; }
+        #escape-room-wrapper .ledger-digit { color: var(--accent-green); font-weight: 700; }
+
+        #escape-room-wrapper .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(13, 15, 18, 0.95); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 20px; text-align: center; display: none; }
+        #escape-room-wrapper .success-box, #escape-room-wrapper .denied-box { background-color: var(--panel-bg); border-radius: 16px; padding: 40px; max-width: 550px; width: 90%; display: flex; flex-direction: column; align-items: center; gap: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        #escape-room-wrapper .success-box { border: 2px solid var(--accent-green); box-shadow: 0 0 30px rgba(0, 255, 102, 0.2); }
+        #escape-room-wrapper .denied-box { border: 2px solid var(--accent-red); box-shadow: 0 0 30px rgba(255, 51, 51, 0.2); }
+        #escape-room-wrapper .overlay-title { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 900; letter-spacing: 2px; }
+        #escape-room-wrapper .success-text { color: var(--accent-green); text-shadow: var(--glow-green); }
+        #escape-room-wrapper .denied-text { color: var(--accent-red); text-shadow: var(--glow-red); }
+        #escape-room-wrapper .overlay-desc { font-size: 1rem; line-height: 1.6; color: var(--text-main); }
+        #escape-room-wrapper .btn-action { font-family: 'Orbitron', sans-serif; font-weight: 700; padding: 12px 30px; border-radius: 6px; cursor: pointer; border: none; text-transform: uppercase; transition: all 0.3s; }
+        #escape-room-wrapper .btn-restart { background-color: var(--accent-green); color: #000000; }
+        #escape-room-wrapper .btn-restart:hover { background-color: #33ff88; box-shadow: var(--glow-green); }
+        #escape-room-wrapper .btn-retry { background-color: var(--accent-red); color: #ffffff; }
+        #escape-room-wrapper .btn-retry:hover { background-color: #ff6666; box-shadow: var(--glow-red); }
+
+        #escape-room-wrapper .door-container { width: 150px; height: 150px; border: 4px solid var(--accent-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 10px 0; box-shadow: var(--glow-green); }
+        #escape-room-wrapper .door-icon { width: 70px; height: 70px; fill: var(--accent-green); }
+
+        /* ---------------------------------------------------
+           GIAI ĐOẠN 2: CSS BÀI KIỂM TRA (QUIZ APP)
+        ----------------------------------------------------- */
+        #quiz-app-wrapper { font-family: 'Times New Roman', Times, serif, system-ui; background-color: var(--background-color); color: var(--text-color); line-height: 1.6; padding: 15px; min-height: 100vh; display: none; }
+        #quiz-app-wrapper .container { max-width: 1040px; margin: 0 auto; background: var(--white); padding: 25px; border-radius: 8px; box-shadow: var(--shadow); border: 1px solid #e2e8f0; }
+        #quiz-app-wrapper .exam-header { display: flex; justify-content: space-between; border-bottom: 2px double var(--primary-color); padding-bottom: 15px; margin-bottom: 25px; }
+        #quiz-app-wrapper .header-left { text-align: center; width: 47%; font-size: 15px; }
+        #quiz-app-wrapper .header-left h3 { font-weight: normal; text-transform: uppercase; font-size: 13.5px; }
+        #quiz-app-wrapper .header-left h2 { font-size: 15px; font-weight: bold; margin-top: 5px; }
+        #quiz-app-wrapper .header-right { text-align: center; width: 50%; }
+        #quiz-app-wrapper .header-right h2 { font-size: 16px; font-weight: bold; text-transform: uppercase; color: var(--primary-color); }
+        #quiz-app-wrapper .header-right p { font-size: 14px; font-style: italic; margin-top: 5px; }
+        #quiz-app-wrapper .welcome-screen { text-align: center; padding: 20px 10px; }
+        #quiz-app-wrapper .welcome-screen h1 { color: var(--primary-color); margin-bottom: 12px; font-size: 23px; }
+        #quiz-app-wrapper .welcome-screen p { margin-bottom: 18px; color: #475569; }
+        #quiz-app-wrapper .matrix-pill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 8px;
+            max-width: 820px;
+            margin: 0 auto 22px auto;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+        }
+        #quiz-app-wrapper .matrix-pill {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 6px;
+            padding: 8px 10px;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+        #quiz-app-wrapper .matrix-pill strong { color: var(--primary-color); display: block; margin-bottom: 2px; }
+        #quiz-app-wrapper .form-group { max-width: 420px; margin: 14px auto; text-align: left; }
+        #quiz-app-wrapper .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--primary-color); }
+        #quiz-app-wrapper .form-group input { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 16px; font-family: inherit; }
+        #quiz-app-wrapper .locked-timer-box {
+            max-width: 420px;
+            margin: 22px auto;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #quiz-app-wrapper .locked-timer-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #quiz-app-wrapper .locked-timer-text { font-size: 14.5px; color: #7f1d1d; line-height: 1.45; }
+        #quiz-app-wrapper .locked-timer-text strong { font-size: 15.5px; color: #991b1b; }
+        #quiz-app-wrapper .btn { background-color: var(--primary-color); color: var(--white); border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; transition: background 0.2s, transform 0.1s; font-family: inherit; }
+        #quiz-app-wrapper .btn:hover { background-color: #1e40af; }
+        #quiz-app-wrapper .btn:active { transform: scale(0.98); }
+        #quiz-app-wrapper .quiz-interface { display: none; }
+        #quiz-app-wrapper .progress-bar-container { background-color: #e2e8f0; height: 8px; border-radius: 4px; margin-bottom: 20px; overflow: hidden; }
+        #quiz-app-wrapper .progress-bar { height: 100%; background-color: var(--secondary-color); width: 0%; transition: width 0.3s; }
+        #quiz-app-wrapper .quiz-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { #quiz-app-wrapper .quiz-layout { grid-template-columns: 1fr; } #quiz-app-wrapper .exam-header { flex-direction: column; align-items: center; text-align: center; gap: 15px; } #quiz-app-wrapper .header-left, #quiz-app-wrapper .header-right { width: 100%; } }
+        #quiz-app-wrapper .question-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; }
+        #quiz-app-wrapper .question-header { font-size: 18px; font-weight: bold; color: var(--primary-color); border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
+        #quiz-app-wrapper .question-text { font-size: 18px; margin-bottom: 18px; line-height: 1.65; }
+        #quiz-app-wrapper .image-container { text-align: center; margin: 14px 0; overflow-x: auto; }
+        #quiz-app-wrapper .data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14.5px; }
+        #quiz-app-wrapper .data-table th, #quiz-app-wrapper .data-table td { border: 1px solid #94a3b8; padding: 7px 8px; text-align: center; }
+        #quiz-app-wrapper .data-table th { background-color: #f1f5f9; color: var(--primary-color); font-weight: bold; }
+        #quiz-app-wrapper .options-list { list-style-type: none; }
+        #quiz-app-wrapper .option-item { display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+        #quiz-app-wrapper .option-item:hover { background-color: #f8fafc; border-color: #cbd5e1; }
+        #quiz-app-wrapper .option-item.selected { background-color: #eff6ff; border-color: #3b82f6; }
+        #quiz-app-wrapper .option-item input { margin-right: 12px; transform: scale(1.2); accent-color: var(--primary-color); }
+        #quiz-app-wrapper .tf-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        #quiz-app-wrapper .tf-table th, #quiz-app-wrapper .tf-table td { border: 1px solid var(--border-color); padding: 10px; text-align: center; font-size: 16px; }
+        #quiz-app-wrapper .tf-table th { background-color: #f1f5f9; color: var(--primary-color); }
+        #quiz-app-wrapper .tf-table td.statement { text-align: left; width: 66%; }
+        #quiz-app-wrapper .tf-btn { display: inline-block; padding: 6px 14px; margin: 2px 4px; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; user-select: none; transition: all 0.2s; }
+        #quiz-app-wrapper .tf-btn.true-btn:hover { background-color: #ecfdf5; color: var(--success-color); border-color: var(--success-color); }
+        #quiz-app-wrapper .tf-btn.false-btn:hover { background-color: #fef2f2; color: var(--danger-color); border-color: var(--danger-color); }
+        #quiz-app-wrapper .tf-btn.active.true-btn { background-color: var(--success-color); color: var(--white); border-color: var(--success-color); }
+        #quiz-app-wrapper .tf-btn.active.false-btn { background-color: var(--danger-color); color: var(--white); border-color: var(--danger-color); }
+        #quiz-app-wrapper .short-answer-container { margin-top: 15px; }
+        #quiz-app-wrapper .short-answer-input { width: 100%; max-width: 320px; padding: 12px; font-size: 18px; border: 2px solid var(--border-color); border-radius: 6px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+        #quiz-app-wrapper .short-answer-input:focus { border-color: var(--primary-color); }
+        #quiz-app-wrapper .control-panel { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
+        #quiz-app-wrapper .timer-display { font-size: 22px; font-weight: bold; color: var(--danger-color); text-align: center; padding: 10px; background: #fef2f2; border-radius: 6px; border: 1.5px solid #fca5a5; margin-bottom: 6px; font-family: monospace; }
+        #quiz-app-wrapper .timer-lock-note { font-size: 11.5px; color: #991b1b; text-align: center; margin-bottom: 14px; font-style: italic; }
+        #quiz-app-wrapper .question-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 20px; }
+        #quiz-app-wrapper .grid-btn { padding: 9px 0; background: var(--white); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; transition: all 0.2s; text-align: center; }
+        #quiz-app-wrapper .grid-btn:hover { background: #f1f5f9; }
+        #quiz-app-wrapper .grid-btn.current { border: 2px solid var(--primary-color); box-shadow: 0 0 0 2px rgba(18, 59, 117, 0.2); }
+        #quiz-app-wrapper .grid-btn.answered { background-color: #3b82f6; color: var(--white); border-color: #3b82f6; }
+        #quiz-app-wrapper .navigation-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+        #quiz-app-wrapper .results-screen { display: none; }
+        #quiz-app-wrapper .results-header { text-align: center; margin-bottom: 30px; }
+        #quiz-app-wrapper .score-banner { display: inline-block; padding: 20px 40px; background: #eff6ff; border-radius: 50%; border: 4px solid var(--primary-color); margin-bottom: 15px; }
+        #quiz-app-wrapper .score-num { font-size: 48px; font-weight: bold; color: var(--primary-color); }
+        #quiz-app-wrapper .rating-badge { font-size: 20px; font-weight: bold; color: var(--secondary-color); background-color: var(--primary-color); padding: 8px 20px; border-radius: 20px; display: inline-block; margin-top: 10px; }
+        #quiz-app-wrapper .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+        @media (max-width: 480px) { #quiz-app-wrapper .stats-grid { grid-template-columns: 1fr; } }
+        #quiz-app-wrapper .stat-card { background: #f8fafc; padding: 15px; border-radius: 6px; border-left: 4px solid var(--primary-color); }
+        #quiz-app-wrapper .stat-label { font-size: 14px; color: #64748b; }
+        #quiz-app-wrapper .stat-val { font-size: 20px; font-weight: bold; color: var(--text-color); }
+        #quiz-app-wrapper .analysis-section { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 30px; }
+        #quiz-app-wrapper .analysis-title { font-size: 18px; font-weight: bold; color: var(--primary-color); margin-bottom: 15px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        #quiz-app-wrapper .analysis-list { list-style-type: none; }
+        #quiz-app-wrapper .analysis-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; gap: 12px; }
+        #quiz-app-wrapper .analysis-item.weak { color: var(--danger-color); font-weight: bold; }
+        #quiz-app-wrapper .analysis-item.strong { color: var(--success-color); }
+        #quiz-app-wrapper .review-details { margin-top: 35px; }
+        #quiz-app-wrapper .review-question-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        #quiz-app-wrapper .review-question-card.correct-card { border-left: 6px solid var(--success-color); }
+        #quiz-app-wrapper .review-question-card.incorrect-card { border-left: 6px solid var(--danger-color); }
+        #quiz-app-wrapper .status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; color: #fff; margin-bottom: 10px; }
+        #quiz-app-wrapper .status-badge.correct { background-color: var(--success-color); }
+        #quiz-app-wrapper .status-badge.incorrect { background-color: var(--danger-color); }
+        #quiz-app-wrapper .explanation-box { background-color: #f8fafc; border-left: 3px solid var(--primary-color); padding: 10px 15px; margin-top: 15px; font-size: 15px; }
+        #quiz-app-wrapper .review-hint-box { background-color: #fffbeb; border-left: 3px solid var(--secondary-color); padding: 10px 15px; margin-top: 10px; font-size: 15px; }
+        #quiz-app-wrapper .header-info-display { font-size: 15px; background: #f1f5f9; padding: 8px 15px; border-radius: 6px; margin-bottom: 15px; display: none; justify-content: space-between; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
+    </style>
+</head>
+<body>
+
+  <!-- HỘP THOẠI TÙY CHỈNH THAY THẾ ALERT / CONFIRM -->
+  <div id="custom-modal-backdrop" role="dialog" aria-modal="true">
+    <div id="custom-modal-box">
+      <div id="custom-modal-title">Thông báo</div>
+      <div id="custom-modal-message">Nội dung thông báo...</div>
+      <div id="custom-modal-actions">
+        <button id="custom-modal-cancel" class="modal-btn modal-btn-cancel" style="display:none;">Hủy</button>
+        <button id="custom-modal-ok" class="modal-btn modal-btn-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANTI-CHEAT SCRIPT -->
+  <script>
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.onkeydown = function(e) {
+        if (e.keyCode === 123) { return false; } 
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 'I'.charCodeAt(0)) { return false; } 
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 'C'.charCodeAt(0)) { return false; } 
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 'J'.charCodeAt(0)) { return false; } 
+        if (e.ctrlKey && e.keyCode === 'U'.charCodeAt(0)) { return false; } 
+    };
+  </script>
+
+  <!-- ========================================================
+       GIAI ĐOẠN 1: PHÒNG THOÁT HIỂM (KHỞI ĐỘNG TOÁN 11 CK1)
+  ======================================================== -->
+  <div id="escape-room-wrapper">
+    <header>
+        <h1>PHÒNG THOÁT HIỂM <span>TOÁN 11</span></h1>
+        <div class="subtitle">KHỞI ĐỘNG ĐỀ THI CUỐI KÌ 1 – THPT MARIE CURIE (MÃ ĐỀ 111 – KHÓA 90 PHÚT)</div>
+    </header>
+
+    <section class="dashboard">
+        <div class="dash-card">
+            <div class="dash-label">Hệ thống điểm</div>
+            <div class="dash-value" id="score-val">100</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-label">Tiến trình giải mã</div>
+            <div class="dash-value" id="progress-text" style="color: var(--accent-blue); margin-bottom: 5px;">0/4 Ổ KHÓA</div>
+            <div id="progress-container"><div id="progress-bar"></div></div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-label">Hệ thống âm thanh</div>
+            <button id="btn-sound-toggle" style="background: rgba(255,255,255,0.05); border: 1px solid var(--er-border-color); color: var(--accent-blue); padding: 5px 15px; border-radius: 4px; font-family: 'Share Tech Mono', monospace; cursor: pointer;">
+                ÂM THANH: ĐANG BẬT
+            </button>
+        </div>
+    </section>
+
+    <main>
+        <div class="workspace-panel">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                4 Ổ Khóa Khởi Động – Tổng Ôn Cuối Kì 1 Toán 11
+            </div>
+
+            <div class="locks-grid">
+                <div class="lock-card active" id="lock1" onclick="selectLock(1)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 1</span><span class="lock-status-badge status-locked" id="lock-status-1">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-1"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-1">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+
+                <div class="lock-card" id="lock2" onclick="selectLock(2)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 2</span><span class="lock-status-badge status-locked" id="lock-status-2">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-2"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-2">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+
+                <div class="lock-card" id="lock3" onclick="selectLock(3)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 3</span><span class="lock-status-badge status-locked" id="lock-status-3">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-3"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-3">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+
+                <div class="lock-card" id="lock4" onclick="selectLock(4)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 4</span><span class="lock-status-badge status-locked" id="lock-status-4">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-4"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-4">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+            </div>
+
+            <div class="challenge-container">
+                <div class="challenge-header">
+                    <span class="challenge-title" id="chal-title">THỬ THÁCH</span>
+                    <span class="challenge-points" id="chal-status">TRẠNG THÁI: CHƯA GIẢI</span>
+                </div>
+                <div class="challenge-prompt" id="chal-prompt">Nội dung thử thách...</div>
+                <div class="feedback-box" id="feedback-display"></div>
+                <div class="input-area" id="input-control-box">
+                    <input type="text" class="text-input" id="answer-field" placeholder="Nhập câu trả lời của bạn..." onkeydown="if(event.key === 'Enter') checkAnswer()">
+                    <button class="btn-submit" onclick="checkAnswer()">Gửi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel-escape">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Nhập Mật Mã Mở Cửa
+            </div>
+
+            <div class="clues-ledger">
+                <div class="clues-ledger-title">Sổ Tay Manh Mối Thu Thập</div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 1:</span><span class="ledger-digit" id="ledger-c1">-</span></div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 2:</span><span class="ledger-digit" id="ledger-c2">-</span></div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 3:</span><span class="ledger-digit" id="ledger-c3">-</span></div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 4:</span><span class="ledger-digit" id="ledger-c4">-</span></div>
+            </div>
+
+            <div class="keypad-container">
+                <div class="keypad-screen" id="keypad-display">----</div>
+                <div class="keypad-grid">
+                    <button class="key-btn" onclick="pressKey('1')">1</button><button class="key-btn" onclick="pressKey('2')">2</button><button class="key-btn" onclick="pressKey('3')">3</button>
+                    <button class="key-btn" onclick="pressKey('4')">4</button><button class="key-btn" onclick="pressKey('5')">5</button><button class="key-btn" onclick="pressKey('6')">6</button>
+                    <button class="key-btn" onclick="pressKey('7')">7</button><button class="key-btn" onclick="pressKey('8')">8</button><button class="key-btn" onclick="pressKey('9')">9</button>
+                    <button class="key-btn clear" onclick="pressKey('C')">C</button><button class="key-btn" onclick="pressKey('0')">0</button><button class="key-btn enter" onclick="submitPasscode()">ENTER</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay" id="overlay-success">
+        <div class="success-box">
+            <h2 class="overlay-title success-text">ESCAPE SUCCESS!</h2>
+            <div class="door-container"><svg class="door-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg></div>
+            <p class="overlay-desc">Chúc mừng bạn đã vượt qua 4 ổ khóa khởi động! Hãy tiến vào làm Đề thi Cuối kì 1 – Toán 11 (THPT Marie Curie – Mã đề 111) gồm 22 câu – thời gian quy định cố định 90 phút.</p>
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 1.4rem; color: #ffcc00; margin: 10px 0;" id="success-score">ĐIỂM SỐ CHUNG CUỘC: 100/100</div>
+            <button class="btn-action btn-restart" onclick="transitionToQuiz()">TIẾN VÀO LÀM BÀI KIỂM TRA</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay-denied">
+        <div class="denied-box">
+            <h2 class="overlay-title denied-text">ACCESS DENIED!</h2>
+            <div style="margin: 20px 0;"><svg fill="#ff3333" width="80" height="80" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+            <p class="overlay-desc">Mật mã bạn nhập chưa chính xác! Hãy kiểm tra lại 4 chữ số đã thu thập trong Sổ Tay Manh Mối.</p>
+            <button class="btn-action btn-retry" onclick="closeDeniedOverlay()">Kiểm tra lại manh mối</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       GIAI ĐOẠN 2: ĐỀ THI CUỐI KÌ 1 – TOÁN 11 (MÃ ĐỀ 111 – 90 PHÚT)
+  ======================================================== -->
+  <div id="quiz-app-wrapper">
+    <div class="container">
+      <div class="exam-header">
+        <div class="header-left">
+          <h3>TRƯỜNG THPT MARIE CURIE – TỔ TOÁN</h3>
+          <h2>ĐỀ THI CUỐI KÌ 1 – TOÁN 11 (NĂM HỌC 2025–2026)</h2>
+          <p style="margin-top: 8px; font-size: 13px; border: 1px dashed var(--primary-color); padding: 2px 8px; display: inline-block;">MÃ ĐỀ: 111 – CHUẨN CẤU TRÚC 2025</p>
+        </div>
+        <div class="header-right">
+          <h2>MÔN THI: TOÁN – LỚP 11</h2>
+          <p><b>Thời gian làm bài: 90 phút (Cố định)</b></p>
+          <p style="font-size: 12px; color: #64748b;">Phần I: 12 câu (3,0đ) | Phần II: 4 câu Đ/S (4,0đ) | Phần III: 6 câu TLN (3,0đ)</p>
+        </div>
+      </div>
+
+      <div id="profile-display" class="header-info-display">
+        <span><b>Thí sinh:</b> <span id="disp-name">--</span></span>
+        <span><b>Lớp:</b> <span id="disp-class">--</span></span>
+        <span><b>Số báo danh:</b> <span id="disp-stt">--</span></span>
+      </div>
+
+      <div id="welcome-screen" class="welcome-screen">
+        <h1>ĐỀ THI CUỐI KÌ 1 – TOÁN 11 (MÃ ĐỀ 111)</h1>
+        <p>Đề thi giữ nguyên trọn vẹn <strong>22 câu hỏi (10,00 điểm)</strong> chuẩn cấu trúc của <strong>Trường THPT Marie Curie</strong>, bao quát đầy đủ các chuyên đề Học kì 1 Toán 11:</p>
+        
+        <div class="matrix-pill-grid">
+          <div class="matrix-pill"><strong>Lượng giác (2,25đ)</strong>3 TN, 1 Đ/S, 1 TLN</div>
+          <div class="matrix-pill"><strong>Dãy số – CSC – CSN (2,25đ)</strong>3 TN, 1 Đ/S, 1 TLN</div>
+          <div class="matrix-pill"><strong>Giới hạn &amp; Liên tục (2,00đ)</strong>2 TN, 1 Đ/S, 1 TLN</div>
+          <div class="matrix-pill"><strong>Hình học không gian (2,75đ)</strong>3 TN, 1 Đ/S, 2 TLN</div>
+          <div class="matrix-pill"><strong>Mẫu số liệu ghép nhóm (0,75đ)</strong>1 TN, 1 TLN</div>
+        </div>
+
+        <div class="form-group"><label for="student-name">Họ và tên thí sinh *</label><input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn A" required></div>
+        <div class="form-group"><label for="student-class">Lớp học *</label><input type="text" id="student-class" placeholder="Ví dụ: 11A1" required></div>
+        <div class="form-group"><label for="student-stt">Số báo danh (SBD) hoặc STT</label><input type="text" id="student-stt" placeholder="Ví dụ: 15"></div>
+
+        <!-- KHÓA CỨNG THỜI GIAN 90 PHÚT THEO QUY ĐỊNH -->
+        <div class="locked-timer-box">
+          <div class="locked-timer-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <div class="locked-timer-text">
+            <strong>Thời gian kiểm tra: 90 phút (Đã khóa cố định)</strong><br>
+            Đồng hồ đếm ngược <b>90:00</b> chạy liên tục theo thời gian thực ngay khi bấm Bắt đầu và hệ thống sẽ tự động thu bài khi hết giờ.
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn" style="font-size: 18px; padding: 15px 40px; margin-top: 8px;">BẮT ĐẦU LÀM BÀI THI (90 PHÚT)</button>
+      </div>
+
+      <div id="quiz-interface" class="quiz-interface">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; font-weight: bold; color: var(--primary-color);">
+          <span>Tiến trình hoàn thành: <span id="progress-text-quiz">0/22</span> câu</span>
+          <span>Tỉ lệ: <span id="progress-percent-quiz">0%</span></span>
+        </div>
+        <div class="progress-bar-container"><div id="progress-bar-quiz" class="progress-bar"></div></div>
+
+        <div class="quiz-layout">
+          <div class="question-column">
+            <div class="question-card">
+              <div>
+                <div id="section-header" style="font-size: 14px; font-weight: bold; color: #b45309; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; border-left: 4px solid #f59e0b; padding: 5px 10px; background: #fef3c7; display: inline-block; border-radius: 0 4px 4px 0;"></div>
+                <div id="question-header" class="question-header">Câu 1</div>
+                <div id="question-text" class="question-text">Nội dung câu hỏi...</div>
+                <div id="question-image" class="image-container"></div>
+                <div id="answers-container"></div>
+              </div>
+              <div class="navigation-buttons">
+                <button id="prev-btn" class="btn" style="background-color: #64748b;">&larr; Câu trước</button>
+                <button id="next-btn" class="btn">Câu tiếp theo &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div>
+              <div style="font-weight: bold; color: var(--primary-color); margin-bottom: 8px; text-align: center;">THỜI GIAN CÒN LẠI</div>
+              <div id="timer" class="timer-display">90:00</div>
+              <div class="timer-lock-note">Thời lượng quy định cố định 90 phút</div>
+              <div style="font-weight: bold; color: var(--primary-color); margin-bottom: 10px; font-size: 14px;">PHIẾU TRẢ LỜI ĐIỆN TỬ</div>
+              <div id="question-grid" class="question-grid"></div>
+            </div>
+            <button id="submit-btn" class="btn" style="background-color: var(--danger-color); width: 100%; padding: 15px; font-size: 18px; margin-top: 15px;">NỘP BÀI THI &darr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-screen" class="results-screen">
+        <div class="results-header">
+          <h1 style="color: var(--primary-color); margin-bottom: 15px;">KẾT QUẢ ĐỀ THI CUỐI KÌ 1 – TOÁN 11 (MÃ 111)</h1>
+          <div class="score-banner">
+            <div id="score" class="score-num">0.00</div>
+            <div style="font-size: 14px; color: var(--primary-color); font-weight: bold; text-transform: uppercase;">Điểm / 10</div>
+          </div>
+          <div><div id="rating" class="rating-badge">Xếp loại: --</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Học sinh</div><div id="res-name" class="stat-val">--</div></div>
+          <div class="stat-card"><div class="stat-label">Lớp học</div><div id="res-class" class="stat-val">--</div></div>
+          <div class="stat-card"><div class="stat-label">Số câu đã làm</div><div id="res-answered" class="stat-val">0 / 22 câu</div></div>
+          <div class="stat-card"><div class="stat-label">Tỉ lệ đúng hoàn toàn</div><div id="res-accuracy" class="stat-val">0%</div></div>
+        </div>
+
+        <div class="analysis-section">
+          <div class="analysis-title">PHÂN TÍCH NĂNG LỰC THEO CÁC CHUYÊN ĐỀ TOÁN 11</div>
+          <div id="analysis-list" class="analysis-list"></div>
+          <div id="improvement-tips" style="margin-top: 20px; padding: 15px; background-color: #fff; border-radius: 6px; border-left: 4px solid var(--secondary-color);">
+            <h4 style="color: var(--primary-color); margin-bottom: 8px;">Đề xuất hướng ôn tập tiếp theo:</h4>
+            <div id="tips-content" style="font-size: 15px; line-height: 1.5;">Hệ thống đang tổng hợp dữ liệu bài làm...</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 30px; justify-content: center; flex-wrap: wrap;">
+          <a href="#detailed-answers-anchor" class="btn" style="text-decoration: none; text-align: center; line-height: 1.4;">XEM ĐÁP ÁN CHI TIẾT &darr;</a>
+        </div>
+
+        <div id="detailed-answers-anchor" style="height: 1px; margin-top: 10px;"></div>
+        
+        <div class="review-details">
+          <h2 style="color: var(--primary-color); margin-bottom: 20px; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px;">
+            BẢNG TRA CỨU ĐÁP ÁN CHI TIẾT VÀ LỜI GIẢI SƯ PHẠM
+          </h2>
+          <div id="review-cards-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // HỆ THỐNG HỘP THOẠI THÔNG BÁO TÙY CHỈNH
+    // ==========================================
+    const modalBackdrop = document.getElementById('custom-modal-backdrop');
+    const modalTitle = document.getElementById('custom-modal-title');
+    const modalMessage = document.getElementById('custom-modal-message');
+    const modalOkBtn = document.getElementById('custom-modal-ok');
+    const modalCancelBtn = document.getElementById('custom-modal-cancel');
+
+    function showNotice(title, message, onClose) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalCancelBtn.style.display = 'none';
+      modalOkBtn.textContent = 'Đã hiểu';
+      modalBackdrop.style.display = 'flex';
+      modalOkBtn.onclick = () => {
+        modalBackdrop.style.display = 'none';
+        if (typeof onClose === 'function') onClose();
+      };
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalCancelBtn.style.display = 'inline-block';
+      modalOkBtn.textContent = 'Xác nhận nộp bài';
+      modalBackdrop.style.display = 'flex';
+      modalCancelBtn.onclick = () => { modalBackdrop.style.display = 'none'; };
+      modalOkBtn.onclick = () => {
+        modalBackdrop.style.display = 'none';
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    // ==========================================
+    // MODULE 1: ESCAPE ROOM (4 Ổ KHÓA KHỞI ĐỘNG TOÁN 11)
+    // ==========================================
+    let escapeScore = 100;
+    let activeLock = 1;
+    let isSoundOn = true;
+    let passcodeEntered = "";
+    let dynamicPasscode = ""; 
+
+    const locks = {
+        1: {
+            id: 1,
+            title: "THỬ THÁCH 1: ĐỔI ĐƠN VỊ GÓC LƯỢNG GIÁC",
+            prompt: `Trong chương Hàm số lượng giác, mối liên hệ giữa đơn vị radian và độ là $\\pi\\text{ rad} = 180^\\circ$.<br><br>
+            <strong>Yêu cầu:</strong> Góc lượng giác có số đo $\\dfrac{\\pi}{3}\\text{ rad}$ tương ứng với bao nhiêu <strong>độ</strong>? (Chỉ nhập số nguyên, không cần dấu độ).`,
+            answers: ["60"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Thay $\\pi = 180^\\circ$ vào biểu thức $\\dfrac{\\pi}{3}$."
+        },
+        2: {
+            id: 2,
+            title: "THỬ THÁCH 2: SỐ HẠNG TỔNG QUÁT CẤP SỐ CỘNG",
+            prompt: `Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 3$ và công sai $d = 4$.<br><br>
+            <strong>Yêu cầu:</strong> Tính số hạng thứ năm $u_5$ của cấp số cộng trên (Nhập 1 số nguyên).`,
+            answers: ["19"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Áp dụng công thức $u_n = u_1 + (n - 1)d$ với $n = 5$."
+        },
+        3: {
+            id: 3,
+            title: "THỬ THÁCH 3: GIỚI HẠN CỦA DÃY SỐ",
+            prompt: `Tính giới hạn dãy số sau:<br>
+            <div style="text-align:center; margin:10px 0; font-size:1.15rem; font-weight:bold;">$L = \\lim \\dfrac{8n - 3}{2n + 1}$</div>
+            <strong>Yêu cầu:</strong> Nhập giá trị của giới hạn $L$ (1 số nguyên).`,
+            answers: ["4"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Chia cả tử và mẫu cho $n$, lấy tỉ số hệ số bậc cao nhất $\\dfrac{8}{2}$."
+        },
+        4: {
+            id: 4,
+            title: "THỬ THÁCH 4: HÌNH HỌC KHÔNG GIAN",
+            prompt: `Xét hình chóp tứ giác $S.ABCD$ có đáy $ABCD$ là một tứ giác.<br><br>
+            <strong>Yêu cầu:</strong> Hình chóp tứ giác $S.ABCD$ có tất cả bao nhiêu <strong>mặt</strong> (tính cả mặt đáy và các mặt bên)? (Nhập 1 chữ số).`,
+            answers: ["5"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Hình chóp tứ giác gồm $1$ mặt đáy $(ABCD)$ và $4$ mặt bên."
+        }
+    };
+
+    // Sinh mật mã 4 chữ số ngẫu nhiên cho mỗi lượt mở trang
+    for (let i = 1; i <= 4; i++) {
+        locks[i].clueDigit = Math.floor(Math.random() * 10).toString();
+        dynamicPasscode += locks[i].clueDigit;
+    }
+
+    let audioCtx = null;
+    function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+    function playSound(type) {
+        if (!isSoundOn) return;
+        try {
+            initAudio(); const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            if (type === 'click') {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1); osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'unlock') {
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3); gain.gain.setValueAtTime(0.15, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5); osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(120, audioCtx.currentTime); gain.gain.setValueAtTime(0.2, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4); osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'victory') {
+                const osc2 = audioCtx.createOscillator(); const gain2 = audioCtx.createGain(); osc2.connect(gain2); gain2.connect(audioCtx.destination);
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(80, audioCtx.currentTime); osc.frequency.linearRampToValueAtTime(150, audioCtx.currentTime + 1.5); gain.gain.setValueAtTime(0.3, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+                osc2.type = 'sine'; osc2.frequency.setValueAtTime(523.25, audioCtx.currentTime); osc2.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.3); osc2.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.6); osc2.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.9); gain2.gain.setValueAtTime(0.2, audioCtx.currentTime); gain2.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 1.8);
+                osc.start(); osc2.start(); osc.stop(audioCtx.currentTime + 1.8); osc2.stop(audioCtx.currentTime + 1.8);
+            }
+        } catch (e) { console.log("Audio failed to load", e); }
+    }
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', function() {
+        isSoundOn = !isSoundOn; this.textContent = isSoundOn ? "ÂM THANH: ĐANG BẬT" : "ÂM THANH: ĐANG TẮT"; this.style.color = isSoundOn ? "var(--accent-blue)" : "var(--text-muted)"; playSound('click');
+    });
+
+    function selectLock(num) {
+        playSound('click'); activeLock = num;
+        for (let i = 1; i <= 4; i++) { document.getElementById(`lock${i}`).classList.remove('active'); }
+        document.getElementById(`lock${num}`).classList.add('active');
+
+        const chal = locks[num];
+        document.getElementById('chal-title').innerHTML = chal.title;
+        document.getElementById('chal-prompt').innerHTML = chal.prompt;
+        document.getElementById('chal-status').textContent = chal.unlocked ? "TRẠNG THÁI: ĐÃ MỞ KHÓA" : "TRẠNG THÁI: CHƯA GIẢI";
+        
+        const feedbackBox = document.getElementById('feedback-display');
+        const answerField = document.getElementById('answer-field');
+        const inputArea = document.getElementById('input-control-box');
+
+        if (chal.unlocked) {
+            feedbackBox.style.display = "block"; feedbackBox.className = "feedback-box feedback-success";
+            feedbackBox.innerHTML = `MỞ KHÓA THÀNH CÔNG! Chữ số bí mật nhận được là: <strong style="font-size: 1.25rem; font-family: Orbitron">${chal.clueDigit}</strong>`;
+            inputArea.style.display = "none";
+        } else {
+            feedbackBox.style.display = "none"; inputArea.style.display = "flex"; answerField.value = ""; answerField.placeholder = "Nhập câu trả lời cho Thử thách " + num + "...";
+        }
+
+        if (window.MathJax) { MathJax.typesetPromise(); }
+    }
+
+    window.onload = function() { selectLock(1); };
+
+    function checkAnswer() {
+        const val = document.getElementById('answer-field').value.trim().toLowerCase().replace(/\s+/g, '');
+        const chal = locks[activeLock]; const feedbackBox = document.getElementById('feedback-display');
+        if (val === "") return;
+
+        if (chal.answers.includes(val)) {
+            chal.unlocked = true; playSound('unlock');
+            document.getElementById('chal-status').textContent = "TRẠNG THÁI: ĐÃ MỞ KHÓA";
+            feedbackBox.style.display = "block"; feedbackBox.className = "feedback-box feedback-success";
+            feedbackBox.innerHTML = `CHÍNH XÁC! Ổ khóa số ${activeLock} đã được mở tung! <br>Chữ số mật mã thu được là: <strong style="font-size: 1.3rem; font-family: Orbitron; color: var(--accent-green)">${chal.clueDigit}</strong>`;
+            document.getElementById('input-control-box').style.display = "none";
+            const card = document.getElementById(`lock${activeLock}`); card.classList.add('unlocked');
+            document.getElementById(`lock-status-${activeLock}`).className = "lock-status-badge status-unlocked";
+            document.getElementById(`lock-status-${activeLock}`).textContent = "Unlocked";
+            document.getElementById(`clue-tag-${activeLock}`).querySelector('.digit-val').textContent = chal.clueDigit;
+            document.getElementById(`ledger-c${activeLock}`).textContent = chal.clueDigit;
+            updateEscapeProgress();
+        } else {
+            playSound('error'); escapeScore = Math.max(0, escapeScore - 10); document.getElementById('score-val').textContent = escapeScore;
+            feedbackBox.style.display = "block"; feedbackBox.className = "feedback-box feedback-error";
+            feedbackBox.innerHTML = `SAI RỒI! <br>${chal.hint}`;
+            if (window.MathJax) { MathJax.typesetPromise(); }
+        }
+    }
+
+    function updateEscapeProgress() {
+        let solvedCount = 0;
+        for (let i = 1; i <= 4; i++) { if (locks[i].unlocked) solvedCount++; }
+        const pct = (solvedCount / 4) * 100;
+        document.getElementById('progress-bar').style.width = pct + "%";
+        document.getElementById('progress-text').textContent = `${solvedCount}/4 Ổ KHÓA`;
+    }
+
+    function pressKey(char) {
+        playSound('click'); const display = document.getElementById('keypad-display');
+        if (char === 'C') { passcodeEntered = ""; display.textContent = "----"; } 
+        else { if (passcodeEntered.length < 4) { passcodeEntered += char; display.textContent = passcodeEntered.padEnd(4, '-'); } }
+    }
+
+    function submitPasscode() {
+        const display = document.getElementById('keypad-display');
+        let allSolved = true;
+        for (let i = 1; i <= 4; i++) { if (!locks[i].unlocked) allSolved = false; }
+        if (!allSolved) {
+            playSound('error');
+            showNotice("Chưa mở hết ổ khóa", "Bạn phải mở khóa thành công cả 4 ổ khóa kiến thức để thu thập đủ 4 chữ số bí mật trước khi nhập mật mã!");
+            return;
+        }
+
+        if (passcodeEntered === dynamicPasscode) {
+            playSound('victory'); display.className = "keypad-screen success";
+            setTimeout(() => {
+                document.getElementById('success-score').textContent = `ĐIỂM SỐ CHUNG CUỘC: ${escapeScore}/100`;
+                document.getElementById('overlay-success').style.display = "flex";
+            }, 500);
+        } else {
+            playSound('error'); document.getElementById('overlay-denied').style.display = "flex";
+        }
+    }
+
+    function closeDeniedOverlay() {
+        playSound('click'); document.getElementById('overlay-denied').style.display = "none"; passcodeEntered = ""; document.getElementById('keypad-display').textContent = "----";
+    }
+
+    function transitionToQuiz() {
+        playSound('click'); document.getElementById('escape-room-wrapper').style.display = 'none'; document.getElementById('quiz-app-wrapper').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // MODULE 2: HÌNH VẼ SVG & BẢNG SỐ LIỆU CHUẨN MÃ ĐỀ 111
+    // ==========================================
+    // Hàm sinh đường sin chuẩn tọa độ cho Câu 2
+    function buildSinPath() {
+      // O(300, 82), pi/2 = 42px -> 3*pi = 252px, biên độ A = 42px
+      let d = "";
+      for (let i = -315; i <= 315; i += 2) {
+        const rad = (i / 100) * Math.PI;
+        const x = 300 + (i / 50) * 42;
+        const y = 82 - 42 * Math.sin(rad);
+        d += (i === -315 ? "M " : " L ") + x.toFixed(1) + "," + y.toFixed(1);
+      }
+      return d;
+    }
+
+    // Hàm sinh các nhánh hàm y = tan x chuẩn tọa độ cho Phần II - Câu 1
+    function buildTanPaths() {
+      // O(270, 108), pi/2 = 54px, yScale = 26px
+      const centers = [-2, -1, 0, 1, 2];
+      let paths = "";
+      centers.forEach(c => {
+        let d = "";
+        let started = false;
+        for (let k = -44; k <= 44; k += 2) {
+          const offsetPi = k / 100; // từ -0.44pi đến +0.44pi
+          const xVal = c + offsetPi;
+          if (xVal < -2.28 || xVal > 2.28) continue;
+          const px = 270 + xVal * 108;
+          const py = 108 - 26 * Math.tan(offsetPi * Math.PI);
+          if (py < 12 || py > 204) continue;
+          d += (!started ? "M " : " L ") + px.toFixed(1) + "," + py.toFixed(1);
+          started = true;
+        }
+        if (d) paths += `<path d="${d}" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>`;
+      });
+      return paths;
+    }
+
+    const svgDatabase = {
+      // Câu 2: Đồ thị y = sin x từ -3pi đến 3pi
+      svg_q2_sin: `<svg width="600" height="162" viewBox="0 0 600 162" style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; max-width:100%; height:auto;">
+        <defs><marker id="arrSin" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1.5 L8,5 L0,8.5 z" fill="#0f172a"/></marker></defs>
+        <!-- Đường tiệm cận biên y=1 (y=40) và y=-1 (y=124) -->
+        <line x1="22" y1="40" x2="574" y2="40" stroke="#64748b" stroke-width="1" stroke-dasharray="5,5"/>
+        <line x1="22" y1="124" x2="574" y2="124" stroke="#64748b" stroke-width="1" stroke-dasharray="5,5"/>
+        <!-- Đường gióng cực trị -->
+        <g stroke="#64748b" stroke-width="1" stroke-dasharray="4,4">
+          <line x1="90" y1="82" x2="90" y2="124"/>
+          <line x1="174" y1="40" x2="174" y2="82"/>
+          <line x1="258" y1="82" x2="258" y2="124"/>
+          <line x1="342" y1="40" x2="342" y2="82"/>
+          <line x1="426" y1="82" x2="426" y2="124"/>
+          <line x1="510" y1="40" x2="510" y2="82"/>
+        </g>
+        <!-- Trục tọa độ -->
+        <line x1="18" y1="82" x2="586" y2="82" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrSin)"/>
+        <line x1="300" y1="154" x2="300" y2="10" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrSin)"/>
+        <!-- Đường cong y = sin x -->
+        <path d="${buildSinPath()}" fill="none" stroke="#1e3a8a" stroke-width="1.9"/>
+        <!-- Các chấm nổi bật -->
+        <g fill="#0f172a">
+          <circle cx="48" cy="82" r="2.6"/><circle cx="90" cy="124" r="2.6"/><circle cx="132" cy="82" r="2.6"/>
+          <circle cx="174" cy="40" r="2.6"/><circle cx="216" cy="82" r="2.6"/><circle cx="258" cy="124" r="2.6"/>
+          <circle cx="300" cy="82" r="2.8"/><circle cx="342" cy="40" r="2.6"/><circle cx="384" cy="82" r="2.6"/>
+          <circle cx="426" cy="124" r="2.6"/><circle cx="468" cy="82" r="2.6"/><circle cx="510" cy="40" r="2.6"/><circle cx="552" cy="82" r="2.6"/>
+        </g>
+        <!-- Nhãn trục & tọa độ -->
+        <text x="580" y="100" font-family="Times New Roman" font-size="14" font-style="italic">x</text>
+        <text x="308" y="21" font-family="Times New Roman" font-size="14" font-style="italic">y</text>
+        <text x="307" y="99" font-family="Times New Roman" font-size="13" font-style="italic">O</text>
+        <text x="285" y="34" font-family="Times New Roman" font-size="13">1</text>
+        <text x="278" y="143" font-family="Times New Roman" font-size="13">&minus;1</text>
+        <!-- Nhãn trên trục Ox -->
+        <g font-family="Times New Roman" font-size="12" text-anchor="middle" fill="#0f172a">
+          <text x="48" y="99">&minus;3&pi;</text>
+          <text x="90" y="69">&minus;5&pi;/2</text>
+          <text x="132" y="99">&minus;2&pi;</text>
+          <text x="174" y="101">&minus;3&pi;/2</text>
+          <text x="216" y="99">&minus;&pi;</text>
+          <text x="258" y="69">&minus;&pi;/2</text>
+          <text x="342" y="101">&pi;/2</text>
+          <text x="384" y="99">&pi;</text>
+          <text x="426" y="69">3&pi;/2</text>
+          <text x="468" y="99">2&pi;</text>
+          <text x="510" y="101">5&pi;/2</text>
+          <text x="552" y="99">3&pi;</text>
+        </g>
+      </svg>`,
+
+      // Câu 8: Đồ thị hàm số gián đoạn tại x = 1 (Parabol x<=1 qua (0;1),(1;3); Tia x>1 từ (1;0) qua (2;1))
+      svg_q8_disc: `<svg width="245" height="225" viewBox="0 0 245 225" style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; max-width:100%; height:auto;">
+        <defs><marker id="arrQ8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1.5 L8,5 L0,8.5 z" fill="#0f172a"/></marker></defs>
+        <!-- O(78, 178), 1 đơn vị = 38px -> (0;1)=(78,140), (0;3)=(78,64), (1;0)=(116,178), (1;3)=(116,64), (2;1)=(154,140) -->
+        <line x1="16" y1="178" x2="232" y2="178" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arrQ8)"/>
+        <line x1="78" y1="216" x2="78" y2="14" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arrQ8)"/>
+        <!-- Nét đứt gióng -->
+        <g stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,4">
+          <line x1="78" y1="64" x2="116" y2="64"/>
+          <line x1="116" y1="64" x2="116" y2="178"/>
+          <line x1="78" y1="140" x2="154" y2="140"/>
+          <line x1="154" y1="140" x2="154" y2="178"/>
+        </g>
+        <!-- Nhánh parabol y = 2x^2 + 1 cho x từ -1.25 đến 1 -->
+        <path d="M 30.5,21.3 Q 54,140 78,140 Q 97,140 116,64" fill="none" stroke="#1e3a8a" stroke-width="2.1"/>
+        <!-- Tia thẳng y = x - 1 từ (1;0)=(116,178) qua (2;1)=(154,140) tới (3.6;2.6)=(215,79) -->
+        <line x1="116" y1="178" x2="215" y2="79" stroke="#1e3a8a" stroke-width="2.1"/>
+        <!-- Các chấm điểm -->
+        <circle cx="78" cy="178" r="2.8" fill="#0f172a"/>
+        <circle cx="78" cy="140" r="2.8" fill="#0f172a"/>
+        <circle cx="78" cy="64" r="2.8" fill="#0f172a"/>
+        <circle cx="116" cy="64" r="3" fill="#1e3a8a"/>
+        <circle cx="116" cy="178" r="3" fill="#0f172a"/>
+        <circle cx="154" cy="178" r="2.8" fill="#0f172a"/>
+        <!-- Nhãn -->
+        <text x="223" y="196" font-family="Times New Roman" font-size="15" font-style="italic">x</text>
+        <text x="86" y="23" font-family="Times New Roman" font-size="15" font-style="italic">y</text>
+        <text x="58" y="198" font-family="Times New Roman" font-size="15" font-style="italic">O</text>
+        <text x="61" y="69" font-family="Times New Roman" font-size="15">3</text>
+        <text x="61" y="152" font-family="Times New Roman" font-size="15">1</text>
+        <text x="112" y="198" font-family="Times New Roman" font-size="15">1</text>
+        <text x="150" y="198" font-family="Times New Roman" font-size="15">2</text>
+      </svg>`,
+
+      // Câu 10: Tứ diện ABCD có M, N là trung điểm AB, AC
+      svg_q10_tetra: `<svg width="240" height="215" viewBox="0 0 240 215" style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; max-width:100%; height:auto;">
+        <!-- A(110,26), B(36,154), C(92,192), D(212,154) -->
+        <!-- M trung điểm AB=(73,90), N trung điểm AC=(101,109) -->
+        <line x1="36" y1="154" x2="212" y2="154" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="5,4"/>
+        <polygon points="110,26 36,154 92,192 212,154" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="110" y1="26" x2="92" y2="192" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="73" y1="90" x2="101" y2="109" stroke="#dc2626" stroke-width="2"/>
+        <g fill="#0f172a">
+          <circle cx="110" cy="26" r="2.8"/><circle cx="36" cy="154" r="2.8"/><circle cx="92" cy="192" r="2.8"/><circle cx="212" cy="154" r="2.8"/>
+        </g>
+        <circle cx="73" cy="90" r="3" fill="#dc2626"/><circle cx="101" cy="109" r="3" fill="#dc2626"/>
+        <text x="104" y="19" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">A</text>
+        <text x="16" y="162" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">B</text>
+        <text x="84" y="209" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">C</text>
+        <text x="216" y="162" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">D</text>
+        <text x="53" y="88" font-family="Times New Roman" font-size="15" font-style="italic" font-weight="bold" fill="#dc2626">M</text>
+        <text x="106" y="121" font-family="Times New Roman" font-size="15" font-style="italic" font-weight="bold" fill="#dc2626">N</text>
+      </svg>`,
+
+      // Câu 12: Bảng số bưu phẩm tháng 6/2023
+      tbl_q12: `<table class="data-table">
+        <tr><th>Số bưu phẩm</th><td>$[20; 24)$</td><td>$[25; 29)$</td><td>$[30; 34)$</td><td>$[35; 39)$</td><td>$[40; 44]$</td></tr>
+        <tr><th>Số ngày</th><td>4</td><td>6</td><td>10</td><td>6</td><td>4</td></tr>
+      </table>`,
+
+      // Phần II - Câu 1 (id 13): Đồ thị hàm số y = tan x từ -2pi đến 2pi
+      svg_q13_tan: `<svg width="540" height="215" viewBox="0 0 540 215" style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; max-width:100%; height:auto;">
+        <defs><marker id="arrTan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1.5 L8,5 L0,8.5 z" fill="#0f172a"/></marker></defs>
+        <!-- O(270, 108), pi/2 = 54px -> TCĐ tại +-pi/2 (216, 324) và +-3pi/2 (108, 432) -->
+        <g stroke="#64748b" stroke-width="1.1">
+          <line x1="108" y1="12" x2="108" y2="204"/>
+          <line x1="216" y1="12" x2="216" y2="204"/>
+          <line x1="324" y1="12" x2="324" y2="204"/>
+          <line x1="432" y1="12" x2="432" y2="204"/>
+        </g>
+        <!-- Trục tọa độ -->
+        <line x1="12" y1="108" x2="528" y2="108" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arrTan)"/>
+        <line x1="270" y1="208" x2="270" y2="10" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arrTan)"/>
+        <!-- Các nhánh hàm tan x -->
+        ${buildTanPaths()}
+        <!-- Nhãn -->
+        <text x="520" y="125" font-family="Times New Roman" font-size="14" font-style="italic">x</text>
+        <text x="278" y="20" font-family="Times New Roman" font-size="14" font-style="italic">y</text>
+        <text x="276" y="125" font-family="Times New Roman" font-size="13" font-style="italic">O</text>
+        <g font-family="Times New Roman" font-size="12.5" text-anchor="middle" fill="#0f172a">
+          <text x="48" y="99">&minus;2&pi;</text>
+          <text x="90" y="132">&minus;3&pi;/2</text>
+          <text x="152" y="99">&minus;&pi;</text>
+          <text x="200" y="132">&minus;&pi;/2</text>
+          <text x="339" y="132">&pi;/2</text>
+          <text x="374" y="99">&pi;</text>
+          <text x="415" y="132">3&pi;/2</text>
+          <text x="492" y="126">2&pi;</text>
+        </g>
+      </svg>`,
+
+      // Phần III - Câu 2 (id 18): 20 chiếc giỏ đựng quả óc chó
+      svg_q18_baskets: `<svg width="450" height="115" viewBox="0 0 450 115" style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; max-width:100%; height:auto;">
+        <!-- Hàm lặp vẽ 4 giỏ đại diện: 1, 2, 3, ..., 20 -->
+        <g transform="translate(18, 10)">
+          <path d="M 10,44 A 34,34 0 0,1 78,44" fill="none" stroke="#92623a" stroke-width="3.2"/>
+          <polygon points="8,44 80,44 68,94 20,94" fill="#c79563" stroke="#784b26" stroke-width="1.8"/>
+          <line x1="12" y1="56" x2="76" y2="56" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="15" y1="69" x2="73" y2="69" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="18" y1="82" x2="70" y2="82" stroke="#8a5a32" stroke-width="1.2"/>
+          <circle cx="44" cy="70" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="44" y="75" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+        </g>
+        <g transform="translate(112, 10)">
+          <path d="M 10,44 A 34,34 0 0,1 78,44" fill="none" stroke="#92623a" stroke-width="3.2"/>
+          <polygon points="8,44 80,44 68,94 20,94" fill="#c79563" stroke="#784b26" stroke-width="1.8"/>
+          <line x1="12" y1="56" x2="76" y2="56" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="15" y1="69" x2="73" y2="69" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="18" y1="82" x2="70" y2="82" stroke="#8a5a32" stroke-width="1.2"/>
+          <circle cx="44" cy="70" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="44" y="75" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+        </g>
+        <g transform="translate(206, 10)">
+          <path d="M 10,44 A 34,34 0 0,1 78,44" fill="none" stroke="#92623a" stroke-width="3.2"/>
+          <polygon points="8,44 80,44 68,94 20,94" fill="#c79563" stroke="#784b26" stroke-width="1.8"/>
+          <line x1="12" y1="56" x2="76" y2="56" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="15" y1="69" x2="73" y2="69" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="18" y1="82" x2="70" y2="82" stroke="#8a5a32" stroke-width="1.2"/>
+          <circle cx="44" cy="70" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="44" y="75" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+        </g>
+        <text x="319" y="68" font-family="Times New Roman" font-size="24" font-weight="bold" text-anchor="middle" fill="#334155">&hellip;</text>
+        <g transform="translate(344, 10)">
+          <path d="M 10,44 A 34,34 0 0,1 78,44" fill="none" stroke="#92623a" stroke-width="3.2"/>
+          <polygon points="8,44 80,44 68,94 20,94" fill="#c79563" stroke="#784b26" stroke-width="1.8"/>
+          <line x1="12" y1="56" x2="76" y2="56" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="15" y1="69" x2="73" y2="69" stroke="#8a5a32" stroke-width="1.2"/>
+          <line x1="18" y1="82" x2="70" y2="82" stroke="#8a5a32" stroke-width="1.2"/>
+          <circle cx="44" cy="70" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="44" y="75" font-family="Arial" font-size="13" font-weight="bold" text-anchor="middle">20</text>
+        </g>
+      </svg>`,
+
+      // Phần III - Câu 3 (id 19): Bảng khách hàng nam mua bảo hiểm
+      tbl_q19: `<table class="data-table">
+        <tr><th>Độ tuổi</th><td>$[20; 30)$</td><td>$[30; 40)$</td><td>$[40; 50)$</td><td>$[50; 60)$</td><td>$[60; 70)$</td></tr>
+        <tr><th>Số khách hàng</th><td>4</td><td>6</td><td>10</td><td>7</td><td>3</td></tr>
+      </table>`,
+
+      // Phần III - Câu 6 (id 22): Khối gỗ bị hỏng một góc (ABCD || EFMH, CK || DH)
+      svg_q22_wood: `<svg width="265" height="245" viewBox="0 0 265 245" style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; max-width:100%; height:auto;">
+        <!-- A(34,212), D(180,212), C(228,164), B(82,164) -->
+        <!-- E(34,76), F(82,28), H(132,76), M(148,28), K(202,94) -->
+        <!-- Nét khuất -->
+        <g stroke="#0f172a" stroke-width="1.4" stroke-dasharray="5,4">
+          <line x1="34" y1="212" x2="82" y2="164"/>
+          <line x1="82" y1="164" x2="228" y2="164"/>
+          <line x1="82" y1="164" x2="82" y2="28"/>
+        </g>
+        <!-- Nét thấy mặt ngoài khối gỗ -->
+        <g stroke="#0f172a" stroke-width="1.7" fill="none">
+          <line x1="34" y1="212" x2="180" y2="212"/>
+          <line x1="180" y1="212" x2="228" y2="164"/>
+          <line x1="34" y1="212" x2="34" y2="76"/>
+          <line x1="34" y1="76" x2="82" y2="28"/>
+          <line x1="34" y1="76" x2="132" y2="76"/>
+          <line x1="82" y1="28" x2="148" y2="28"/>
+          <line x1="132" y1="76" x2="180" y2="212"/>
+          <line x1="202" y1="94" x2="228" y2="164"/>
+        </g>
+        <!-- Vết sứt/hỏng góc H-M-K -->
+        <path d="M 132,76 C 142,68 136,42 148,28" fill="none" stroke="#92400e" stroke-width="1.6"/>
+        <path d="M 148,28 C 162,40 165,54 176,62 C 188,70 190,85 202,94" fill="none" stroke="#92400e" stroke-width="1.6"/>
+        <path d="M 132,76 C 148,80 155,88 170,86 C 184,84 190,95 202,94" fill="none" stroke="#92400e" stroke-width="1.6"/>
+        <!-- Các điểm đỉnh -->
+        <g fill="#0f172a">
+          <circle cx="34" cy="212" r="2.8"/><circle cx="180" cy="212" r="2.8"/><circle cx="228" cy="164" r="2.8"/><circle cx="82" cy="164" r="2.8"/>
+          <circle cx="34" cy="76" r="2.8"/><circle cx="82" cy="28" r="2.8"/><circle cx="132" cy="76" r="2.8"/><circle cx="148" cy="28" r="2.8"/>
+          <circle cx="202" cy="94" r="3.2" fill="#dc2626"/>
+        </g>
+        <!-- Nhãn -->
+        <text x="19" y="232" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">A</text>
+        <text x="86" y="156" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">B</text>
+        <text x="234" y="169" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">C</text>
+        <text x="176" y="232" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">D</text>
+        <text x="14" y="81" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">E</text>
+        <text x="76" y="19" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">F</text>
+        <text x="142" y="19" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">M</text>
+        <text x="114" y="69" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold">H</text>
+        <text x="210" y="96" font-family="Times New Roman" font-size="16" font-style="italic" font-weight="bold" fill="#dc2626">K</text>
+      </svg>`
+    };
+
+    // ==========================================
+    // TRỌN BỘ 22 CÂU HỎI ĐỀ THI CUỐI KÌ 1 – TOÁN 11 (MÃ ĐỀ 111)
+    // ==========================================
+    const questions = [
+      // ==================== PHẦN I: 12 CÂU NHIỀU LỰA CHỌN (3,00Đ) ====================
+      {
+        id: 1, part: 1, type: "single", level: "Nhận biết", skill: "Lượng giác",
+        question: "Cho $M\\left(-\\dfrac{1}{2}; \\dfrac{\\sqrt{3}}{2}\\right)$ là điểm trên đường tròn lượng giác, biểu diễn góc lượng giác có số đo $\\alpha$. Khi đó, giá trị của $\\sin\\alpha$ bằng:",
+        options: [
+          "A. $-\\dfrac{1}{2}$.",
+          "B. $\\dfrac{\\sqrt{3}}{2}$.",
+          "C. $-\\dfrac{1}{\\sqrt{3}}$.",
+          "D. $-\\sqrt{3}$."
+        ],
+        correctAnswer: 1,
+        explanation: "Trên đường tròn lượng giác, tọa độ điểm $M(x; y)$ biểu diễn góc lượng giác có số đo $\\alpha$ thỏa mãn $\\begin{cases} \\cos\\alpha = x \\\\ \\sin\\alpha = y \\end{cases}$.<br>Do điểm $M\\left(-\\dfrac{1}{2}; \\dfrac{\\sqrt{3}}{2}\\right)$ nên $\\sin\\alpha = \\dfrac{\\sqrt{3}}{2}$. Chọn đáp án B.",
+        reviewHint: "Trên đường tròn lượng giác: tung độ là $\\sin\\alpha$, hoành độ là $\\cos\\alpha$."
+      },
+      {
+        id: 2, part: 1, type: "single", level: "Nhận biết", skill: "Lượng giác",
+        question: "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ. Đồ thị hàm số $y = f(x)$ là đồ thị của hàm số nào dưới đây?",
+        svgKey: "svg_q2_sin",
+        options: [
+          "A. $y = \\cos x$.",
+          "B. $y = \\cot x$.",
+          "C. $y = \\sin x$.",
+          "D. $y = \\tan x$."
+        ],
+        correctAnswer: 2,
+        explanation: "Đồ thị là đường hình sin liên tục trên $\\mathbb{R}$, nhận giá trị trong $[-1; 1]$, đi qua gốc tọa độ $O(0; 0)$ và đạt giá trị $1$ tại $x = \\dfrac{\\pi}{2}$. Đó là đồ thị của hàm số $y = \\sin x$. Chọn đáp án C.",
+        reviewHint: "Đồ thị $y = \\sin x$ đi qua gốc tọa độ $O(0; 0)$, còn đồ thị $y = \\cos x$ đi qua điểm $(0; 1)$."
+      },
+      {
+        id: 3, part: 1, type: "single", level: "Nhận biết", skill: "Lượng giác",
+        question: "Nghiệm của phương trình $\\cos x = -\\dfrac{1}{2}$ là:",
+        options: [
+          "A. $x = \\pm\\dfrac{2\\pi}{3} + k2\\pi,\\; k \\in \\mathbb{Z}$.",
+          "B. $x = \\pm\\dfrac{\\pi}{6} + k\\pi,\\; k \\in \\mathbb{Z}$.",
+          "C. $x = \\pm\\dfrac{\\pi}{3} + k2\\pi,\\; k \\in \\mathbb{Z}$.",
+          "D. $x = \\pm\\dfrac{\\pi}{6} + k2\\pi,\\; k \\in \\mathbb{Z}$."
+        ],
+        correctAnswer: 0,
+        explanation: "Ta có $\\cos x = -\\dfrac{1}{2} \\Leftrightarrow \\cos x = \\cos\\left(\\dfrac{2\\pi}{3}\\right) \\Leftrightarrow x = \\pm\\dfrac{2\\pi}{3} + k2\\pi,\\; k \\in \\mathbb{Z}$. Chọn đáp án A.",
+        reviewHint: "Ghi nhớ công thức $\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi$ và $\\cos\\dfrac{2\\pi}{3} = -\\dfrac{1}{2}$."
+      },
+      {
+        id: 4, part: 1, type: "single", level: "Thông hiểu", skill: "Dãy số – CSC – CSN",
+        question: "Cho dãy số $(u_n)$, biết $u_n = \\dfrac{n + 1}{2n + 1}$, $\\forall n \\in \\mathbb{N}^*$. Số $\\dfrac{8}{15}$ là số hạng thứ mấy của dãy số đã cho?",
+        options: ["A. $5$.", "B. $6$.", "C. $7$.", "D. $8$."],
+        correctAnswer: 2,
+        explanation: "Ta có $u_n = \\dfrac{8}{15} \\Leftrightarrow \\dfrac{n + 1}{2n + 1} = \\dfrac{8}{15} \\Leftrightarrow 15(n + 1) = 8(2n + 1) \\Leftrightarrow 15n + 15 = 16n + 8 \\Leftrightarrow n = 7$.<br>Vậy $\\dfrac{8}{15}$ là số hạng thứ $7$ của dãy số $(u_n)$. Chọn đáp án C.",
+        reviewHint: "Cho $u_n = \\dfrac{8}{15}$ rồi nhân chéo giải phương trình bậc nhất tìm $n \\in \\mathbb{N}^*$."
+      },
+      {
+        id: 5, part: 1, type: "single", level: "Nhận biết", skill: "Dãy số – CSC – CSN",
+        question: "Cho cấp số cộng $(u_n)$ với $u_1 = 5$ và $u_2 = 10$. Công sai của cấp số cộng đã cho bằng:",
+        options: ["A. $5$.", "B. $15$.", "C. $2$.", "D. $10$."],
+        correctAnswer: 0,
+        explanation: "Công sai của cấp số cộng là $d = u_2 - u_1 = 10 - 5 = 5$. Chọn đáp án A.",
+        reviewHint: "Công sai của cấp số cộng là hiệu $d = u_2 - u_1$ (đừng nhầm với thương $\\dfrac{u_2}{u_1}$ của cấp số nhân)."
+      },
+      {
+        id: 6, part: 1, type: "single", level: "Nhận biết", skill: "Dãy số – CSC – CSN",
+        question: "Trong các dãy số sau, dãy số nào là một cấp số nhân?",
+        options: [
+          "A. $5;\\; 6;\\; 7;\\; 8;\\; \\dots$",
+          "B. $128;\\; -64;\\; 32;\\; -16;\\; 8;\\; \\dots$",
+          "C. $15;\\; 5;\\; 1;\\; \\dfrac{1}{5};\\; \\dots$",
+          "D. $\\sqrt{2};\\; 2;\\; 4;\\; 4\\sqrt{2};\\; \\dots$"
+        ],
+        correctAnswer: 1,
+        explanation: "Xét dãy B: $\\dfrac{-64}{128} = \\dfrac{32}{-64} = \\dfrac{-16}{32} = \\dfrac{8}{-16} = -\\dfrac{1}{2}$.<br>Đây là cấp số nhân với $u_1 = 128$ và công bội $q = -\\dfrac{1}{2}$. Chọn đáp án B.",
+        reviewHint: "Kiểm tra tỉ số của hai số hạng liên tiếp $\\dfrac{u_{n+1}}{u_n}$ xem có không đổi hay không."
+      },
+      {
+        id: 7, part: 1, type: "single", level: "Nhận biết", skill: "Giới hạn & Liên tục",
+        question: "Với $n$ là số tự nhiên dần tới dương vô cực, phát biểu nào sau đây là <strong>sai</strong>?",
+        options: [
+          "A. $\\lim q^n = 0\\; (|q| > 1)$.",
+          "B. $\\lim u_n = c$ (với $u_n = c$ là hằng số).",
+          "C. $\\lim \\dfrac{1}{n^k} = 0\\; (k > 1)$.",
+          "D. $\\lim \\dfrac{1}{n} = 0$."
+        ],
+        correctAnswer: 0,
+        explanation: "Giới hạn cơ bản đúng phải là $\\lim q^n = 0$ khi $|q| < 1$.<br>Khi $|q| > 1$: nếu $q > 1$ thì $\\lim q^n = +\\infty$, còn nếu $q < -1$ thì dãy $q^n$ không có giới hạn.<br>Vậy phát biểu A là sai. Chọn đáp án A.",
+        reviewHint: "Phân biệt thật kỹ điều kiện $|q| < 1$ (tiến về $0$) và $q > 1$ (tiến ra $+\\infty$)."
+      },
+      {
+        id: 8, part: 1, type: "single", level: "Nhận biết", skill: "Giới hạn & Liên tục",
+        question: "Hàm số $y = f(x)$ có đồ thị như hình bên không liên tục tại điểm có hoành độ là bao nhiêu?",
+        svgKey: "svg_q8_disc",
+        options: ["A. $x = 0$.", "B. $x = 1$.", "C. $x = 2$.", "D. $x = 3$."],
+        correctAnswer: 1,
+        explanation: "Dựa vào đồ thị, tại $x = 1$ ta có $\\lim_{x \\to 1^-} f(x) = 3$ và $\\lim_{x \\to 1^+} f(x) = 0$.<br>Vì $\\lim_{x \\to 1^-} f(x) \\neq \\lim_{x \\to 1^+} f(x)$ (đồ thị bị đứt gãy tại $x = 1$) nên hàm số gián đoạn (không liên tục) tại $x = 1$. Chọn đáp án B.",
+        reviewHint: "Đồ thị hàm số liên tục là một đường nét liền không bị đứt đoạn."
+      },
+      {
+        id: 9, part: 1, type: "single", level: "Nhận biết", skill: "Hình học không gian",
+        question: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $E$ là trung điểm của $SA$. Mặt phẳng nào dưới đây chứa đường thẳng $OE$?",
+        options: ["A. $(SBD)$.", "B. $(SAB)$.", "C. $(SAC)$.", "D. $(SCD)$."],
+        correctAnswer: 2,
+        explanation: "Ta có $O$ là tâm hình bình hành $ABCD$ nên $O \\in AC \\subset (SAC)$.<br>Lại có $E$ là trung điểm của $SA$ nên $E \\in SA \\subset (SAC)$.<br>Suy ra đường thẳng $OE$ nằm trong mặt phẳng $(SAC)$. Chọn đáp án C.",
+        reviewHint: "Để chứng minh đường thẳng $OE \\subset (P)$, chỉ cần kiểm tra cả hai điểm $O$ và $E$ đều thuộc $(P)$."
+      },
+      {
+        id: 10, part: 1, type: "single", level: "Nhận biết", skill: "Hình học không gian",
+        question: "Cho tứ diện $ABCD$ có $M, N$ lần lượt là trung điểm của $AB, AC$ (như hình vẽ). Mặt phẳng nào sau đây song song với đường thẳng $MN$?",
+        svgKey: "svg_q10_tetra",
+        options: ["A. $(BCD)$.", "B. $(ACD)$.", "C. $(ABD)$.", "D. $(ABC)$."],
+        correctAnswer: 0,
+        explanation: "Vì $M, N$ lần lượt là trung điểm của $AB, AC$ nên $MN$ là đường trung bình của $\\triangle ABC \\Rightarrow MN \\parallel BC$.<br>Mà $BC \\subset (BCD)$ và $MN \\not\\subset (BCD)$ nên $MN \\parallel (BCD)$. Chọn đáp án A.",
+        reviewHint: "Tìm đường thẳng song song với $MN$ nằm trong một trong các mặt phẳng ở đáp án."
+      },
+      {
+        id: 11, part: 1, type: "single", level: "Thông hiểu", skill: "Hình học không gian",
+        question: "Cho hai mặt phẳng song song $(\\alpha)$ và $(\\beta)$, đường thẳng $d \\parallel (\\alpha)$. Có bao nhiêu vị trí tương đối của $d$ và $(\\beta)$?",
+        options: ["A. $1$.", "B. $2$.", "C. $3$.", "D. $4$."],
+        correctAnswer: 1,
+        explanation: "Vì $(\\alpha) \\parallel (\\beta)$ và $d \\parallel (\\alpha)$ nên đường thẳng $d$ không thể cắt $(\\beta)$ (nếu $d$ cắt $(\\beta)$ thì $d$ cũng phải cắt $(\\alpha)$).<br>Do đó $d$ và $(\\beta)$ chỉ có đúng $2$ vị trí tương đối có thể xảy ra: $d \\parallel (\\beta)$ hoặc $d \\subset (\\beta)$. Chọn đáp án B.",
+        reviewHint: "Trong không gian có $3$ vị trí tương đối giữa đường thẳng và mặt phẳng (cắt, song song, nằm trong); ở đây loại trừ trường hợp cắt."
+      },
+      {
+        id: 12, part: 1, type: "single", level: "Thông hiểu", skill: "Mẫu số liệu ghép nhóm",
+        question: "Một bưu tá thống kê lại số bưu phẩm gửi đến một cơ quan mỗi ngày trong tháng $6/2023$ trong bảng sau. Số trung bình của mẫu số liệu là:",
+        svgKey: "tbl_q12",
+        options: ["A. $30$.", "B. $31$.", "C. $33$.", "D. $32$."],
+        correctAnswer: 3,
+        explanation: "• Giá trị đại diện các nhóm lần lượt là $22;\\; 27;\\; 32;\\; 37;\\; 42$.<br>• Tổng số ngày: $n = 4 + 6 + 10 + 6 + 4 = 30$.<br>• Số trung bình: $\\bar{x} = \\dfrac{22\\cdot 4 + 27\\cdot 6 + 32\\cdot 10 + 37\\cdot 6 + 42\\cdot 4}{30} = \\dfrac{960}{30} = 32$. Chọn đáp án D.",
+        reviewHint: "Nhận xét nhanh: Bảng tần số $4 - 6 - 10 - 6 - 4$ đối xứng hoàn hảo quanh nhóm giữa $[30; 34)$ nên số trung bình đúng bằng giá trị đại diện $32$!"
+      },
+
+      // ==================== PHẦN II: 4 CÂU ĐÚNG SAI (4,00Đ) ====================
+      {
+        id: 13, part: 2, type: "tf", level: "Thông hiểu", skill: "Lượng giác",
+        question: "Cho hàm số $y = f(x) = \\tan x$. Xét tính đúng – sai của các khẳng định sau (với hình vẽ minh họa ở ý c):",
+        svgKey: "svg_q13_tan",
+        subQuestions: [
+          { text: "a) Tập xác định của hàm số $f(x)$ là $\\mathcal{D} = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2} + k\\pi,\\; k \\in \\mathbb{Z}\\right\\}$ và tập giá trị là $\\mathbb{R}$.", correctAnswer: "D" },
+          { text: "b) Với mọi $x \\in \\mathcal{D}$, ta có $f(-x) = f(x)$.", correctAnswer: "S" },
+          { text: "c) Đồ thị của hàm số $f(x)$ có dạng như hình vẽ ở trên.", correctAnswer: "D" },
+          { text: "d) Phương trình $f(x) = 0$ có đúng $3$ nghiệm thuộc khoảng $\\left(-\\pi; \\dfrac{3\\pi}{2}\\right)$.", correctAnswer: "S" }
+        ],
+        explanation: "a) ĐÚNG: Hàm số $y = \\tan x = \\dfrac{\\sin x}{\\cos x}$ xác định khi $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\dfrac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$) và có tập giá trị là $\\mathbb{R}$.<br>b) SAI: Ta có $f(-x) = \\tan(-x) = -\\tan x = -f(x)$ nên $f(x)$ là hàm số lẻ.<br>c) ĐÚNG: Đồ thị $y = \\tan x$ đồng biến trên từng khoảng xác định, nhận các đường $x = \\dfrac{\\pi}{2} + k\\pi$ làm tiệm cận đứng và đối xứng qua gốc $O$.<br>d) SAI: $\\tan x = 0 \\Leftrightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$). Trên khoảng $\\left(-\\pi; \\dfrac{3\\pi}{2}\\right)$ chỉ có $2$ nghiệm là $x = 0$ và $x = \\pi$ (không lấy đầu mút $-\\pi$).",
+        reviewHint: "Chú ý khoảng mở $\\left(-\\pi; \\dfrac{3\\pi}{2}\\right)$ không chứa đầu mút $-\\pi$."
+      },
+      {
+        id: 14, part: 2, type: "tf", level: "Thông hiểu", skill: "Dãy số – CSC – CSN",
+        question: "Cho cấp số nhân $(u_n)$ có $u_1 = 3$, công bội $q = -2$ và số hạng cuối là $192$. Xét tính đúng – sai của các khẳng định sau:",
+        subQuestions: [
+          { text: "a) Số hạng thứ hai $u_2 = -6$.", correctAnswer: "D" },
+          { text: "b) $(u_n)$ là dãy số giảm.", correctAnswer: "S" },
+          { text: "c) Cấp số nhân có $6$ số hạng.", correctAnswer: "S" },
+          { text: "d) Tổng các số hạng là $S_n = 129$.", correctAnswer: "D" }
+        ],
+        explanation: "a) ĐÚNG: $u_2 = u_1 \\cdot q = 3 \\cdot (-2) = -6$.<br>b) SAI: Vì $u_1 = 3 > u_2 = -6 < u_3 = 12$ nên $(u_n)$ là dãy đan dấu, không tăng, không giảm.<br>c) SAI: $u_n = u_1 q^{n-1} = 3 \\cdot (-2)^{n-1} = 192 \\Leftrightarrow (-2)^{n-1} = 64 = (-2)^6 \\Leftrightarrow n - 1 = 6 \\Leftrightarrow n = 7$ số hạng (không phải $6$).<br>d) ĐÚNG: Tổng $7$ số hạng là $S_7 = \\dfrac{u_1(1 - q^7)}{1 - q} = \\dfrac{3\\left(1 - (-2)^7\\right)}{1 - (-2)} = \\dfrac{3(1 + 128)}{3} = 129$.",
+        reviewHint: "Từ $(-2)^{n-1} = (-2)^6$ suy ra $n - 1 = 6 \\Rightarrow n = 7$ (đừng quên cộng $1$)."
+      },
+      {
+        id: 15, part: 2, type: "tf", level: "Thông hiểu", skill: "Giới hạn & Liên tục",
+        question: "Cho hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - 5x + 6}{x - 3} & \\text{nếu } x \\neq 3 \\\\ 1 & \\text{nếu } x = 3 \\end{cases}$. Xét tính đúng – sai của các khẳng định sau:",
+        subQuestions: [
+          { text: "a) $f(3)$ không xác định.", correctAnswer: "S" },
+          { text: "b) $\\lim_{x \\to 3} f(x) = 1$.", correctAnswer: "D" },
+          { text: "c) $f(x)$ gián đoạn tại $x = 3$.", correctAnswer: "S" },
+          { text: "d) $f(x)$ liên tục trên $\\mathbb{R}$.", correctAnswer: "D" }
+        ],
+        explanation: "a) SAI: Theo định nghĩa hàm số, tại $x = 3$ ta có $f(3) = 1$ (xác định).<br>b) ĐÚNG: $\\lim_{x \\to 3} f(x) = \\lim_{x \\to 3} \\dfrac{(x - 2)(x - 3)}{x - 3} = \\lim_{x \\to 3} (x - 2) = 1$.<br>c) SAI: Vì $\\lim_{x \\to 3} f(x) = 1 = f(3)$ nên $f(x)$ liên tục tại $x = 3$.<br>d) ĐÚNG: Trên các khoảng $(-\\infty; 3)$ và $(3; +\\infty)$, $f(x)$ là hàm phân thức hữu tỉ xác định nên liên tục; kết hợp liên tục tại $x = 3$ suy ra $f(x)$ liên tục trên toàn bộ $\\mathbb{R}$.",
+        reviewHint: "Khi phân tích đa thức tử số $x^2 - 5x + 6 = (x - 2)(x - 3)$, rút gọn $(x - 3)$ rồi thay $x = 3$ để tính giới hạn."
+      },
+      {
+        id: 16, part: 2, type: "tf", level: "Thông hiểu", skill: "Hình học không gian",
+        question: "Cho tứ diện $S.ABC$. Gọi $M$ là trung điểm của cạnh $AB$. Lấy điểm $I$ và $G$ lần lượt là trọng tâm của tam giác $SAB$ và tam giác $ABC$. Xét tính đúng – sai của các khẳng định sau:",
+        subQuestions: [
+          { text: "a) Điểm $I$ thuộc mặt phẳng $(SAB)$ và $I$ nằm trên đoạn thẳng $SM$.", correctAnswer: "D" },
+          { text: "b) Tỉ số $\\dfrac{MI}{MS} = \\dfrac{1}{3}$.", correctAnswer: "D" },
+          { text: "c) Đường thẳng $IG$ song song với đường thẳng $SC$.", correctAnswer: "D" },
+          { text: "d) Đường thẳng $IG$ cắt mặt phẳng $(SBC)$.", correctAnswer: "S" }
+        ],
+        explanation: "a) ĐÚNG: Vì $M$ là trung điểm $AB$ nên $SM$ là đường trung tuyến của $\\triangle SAB$, do đó trọng tâm $I \\in SM \\subset (SAB)$.<br>b) ĐÚNG: Theo tính chất trọng tâm tam giác, $\\dfrac{MI}{MS} = \\dfrac{1}{3}$.<br>c) ĐÚNG: Tương tự, $G$ là trọng tâm $\\triangle ABC$ nên $\\dfrac{MG}{MC} = \\dfrac{1}{3}$. Xét $\\triangle SMC$ có $\\dfrac{MI}{MS} = \\dfrac{MG}{MC} = \\dfrac{1}{3}$, theo định lí Thalès đảo suy ra $IG \\parallel SC$.<br>d) SAI: Vì $IG \\parallel SC$, $SC \\subset (SBC)$ và $IG \\not\\subset (SBC)$ nên $IG \\parallel (SBC)$, do đó $IG$ không cắt $(SBC)$.",
+        reviewHint: "Khi có hai trọng tâm của hai mặt kề nhau, nối chúng về cùng trung điểm $M$ của cạnh chung để áp dụng định lí Thalès đảo."
+      },
+
+      // ==================== PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3,00Đ) ====================
+      {
+        id: 17, part: 3, type: "short", level: "Vận dụng", skill: "Lượng giác",
+        question: "Hằng ngày, mực nước của con kênh lên xuống theo thủy triều. Độ sâu $h$ (m) của mực nước trong kênh tính theo thời gian $t$ (h) được cho bởi công thức $h = 3\\cos\\left(\\dfrac{\\pi t}{12} + \\dfrac{\\pi}{3}\\right) + 12$ ($0 \\le t \\le 24$). Vào lúc mấy giờ trong ngày thì chiều cao của mực nước trong kênh là $15\\text{ m}$?",
+        correctAnswer: "20",
+        acceptedAnswers: ["20"],
+        explanation: "Chiều cao mực nước bằng $15\\text{ m}$ khi:<br>$3\\cos\\left(\\dfrac{\\pi t}{12} + \\dfrac{\\pi}{3}\\right) + 12 = 15 \\Leftrightarrow \\cos\\left(\\dfrac{\\pi t}{12} + \\dfrac{\\pi}{3}\\right) = 1 \\Leftrightarrow \\dfrac{\\pi t}{12} + \\dfrac{\\pi}{3} = k2\\pi \\Leftrightarrow t = -4 + 24k\\; (k \\in \\mathbb{Z})$.<br>Vì $0 \\le t \\le 24 \\Leftrightarrow 0 \\le -4 + 24k \\le 24 \\Leftrightarrow \\dfrac{1}{6} \\le k \\le \\dfrac{7}{6}$.<br>Do $k \\in \\mathbb{Z} \\Rightarrow k = 1 \\Rightarrow t = -4 + 24 = 20$ (giờ).",
+        reviewHint: "Giải phương trình đặc biệt $\\cos u = 1 \\Leftrightarrow u = k2\\pi$ rồi kẹp nghiệm trong $[0; 24]$."
+      },
+      {
+        id: 18, part: 3, type: "short", level: "Vận dụng", skill: "Dãy số – CSC – CSN",
+        question: "Minh để các quả óc chó vào $20$ cái giỏ theo quy luật: Số quả ở giỏ sau luôn hơn số quả của giỏ ngay trước nó một lượng quả không đổi. Minh nhận thấy tổng số quả ở hai giỏ thứ $4$ và thứ $17$ là $42$ quả. Minh đã bỏ tất cả bao nhiêu quả óc chó vào các giỏ?",
+        svgKey: "svg_q18_baskets",
+        correctAnswer: "420",
+        acceptedAnswers: ["420"],
+        explanation: "Gọi số quả trong $20$ giỏ lần lượt là $u_1, u_2, \\dots, u_{20}$, lập thành một cấp số cộng.<br>Theo tính chất cấp số cộng hữu hạn, tổng các cặp số hạng cách đều hai đầu luôn bằng nhau:<br>$u_1 + u_{20} = u_4 + u_{17} = 42$ (vì $1 + 20 = 4 + 17 = 21$).<br>Tổng số quả trong $20$ giỏ là: $S_{20} = \\dfrac{20(u_1 + u_{20})}{2} = \\dfrac{20 \\cdot 42}{2} = 420$ (quả).",
+        reviewHint: "Tận dụng tính chất đối xứng trong cấp số cộng: nếu $p + q = r + s$ thì $u_p + u_q = u_r + u_s$."
+      },
+      {
+        id: 19, part: 3, type: "short", level: "Thông hiểu", skill: "Mẫu số liệu ghép nhóm",
+        question: "Số khách hàng nam mua bảo hiểm ở từng độ tuổi được thống kê như bảng dưới đây. Hãy sử dụng dữ liệu ở trên để tư vấn cho đại lí bảo hiểm xác định khách hàng nam ở tuổi nào hay mua bảo hiểm nhất <em>(kết quả làm tròn đến hàng đơn vị)</em>.",
+        svgKey: "tbl_q19",
+        correctAnswer: "46",
+        acceptedAnswers: ["46"],
+        explanation: "Nhóm chứa mốt (có tần số lớn nhất bằng $10$) là nhóm $[40; 50)$.<br>Ta có $u_m = 40$, $n_{m-1} = 6$, $n_m = 10$, $n_{m+1} = 7$ và độ dài nhóm $u_{m+1} - u_m = 10$.<br>Mốt của mẫu số liệu ghép nhóm:<br>$M_o = u_m + \\dfrac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})} \\cdot (u_{m+1} - u_m) = 40 + \\dfrac{10 - 6}{(10 - 6) + (10 - 7)} \\cdot 10 = 40 + \\dfrac{40}{7} \\approx 45,71 \\approx 46$ (tuổi).",
+        reviewHint: "Câu hỏi 'tuổi nào hay mua nhất' tương ứng với việc đi tìm Mốt $M_o$ của mẫu số liệu ghép nhóm."
+      },
+      {
+        id: 20, part: 3, type: "short", level: "Thông hiểu", skill: "Giới hạn & Liên tục",
+        question: "Biết hàm số $f(x) = \\begin{cases} ax^2 + bx - 4 & \\text{khi } x \\le 1 \\\\ 2ax - 2b & \\text{khi } x > 1 \\end{cases}$ liên tục tại $x_0 = 1$. Tính giá trị của biểu thức $a - 3b$.",
+        correctAnswer: "-4",
+        acceptedAnswers: ["-4"],
+        explanation: "Xét tại $x_0 = 1$:<br>• $f(1) = \\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^-} (ax^2 + bx - 4) = a + b - 4$.<br>• $\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^+} (2ax - 2b) = 2a - 2b$.<br>Để hàm số liên tục tại $x_0 = 1$ thì $\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^-} f(x) = f(1) \\Leftrightarrow a + b - 4 = 2a - 2b \\Leftrightarrow a - 3b = -4$.",
+        reviewHint: "Cho giới hạn trái bằng giới hạn phải rồi chuyển toàn bộ ẩn $a, b$ về một vế sẽ xuất hiện ngay $a - 3b$."
+      },
+      {
+        id: 21, part: 3, type: "short", level: "Vận dụng", skill: "Hình học không gian",
+        question: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, biết rằng $AD \\parallel BC$, $AD = k \\cdot BC$, $M$ là trung điểm của cạnh $SA$. Giá trị $k$ bằng bao nhiêu để $BM \\parallel (SCD)$?",
+        correctAnswer: "2",
+        acceptedAnswers: ["2"],
+        explanation: "Xét mặt phẳng $(MBC)$ chứa $BM$:<br>• Giao tuyến của $(MBC)$ với $(SAD)$ đi qua $M$ và song song với $AD, BC$, cắt $SD$ tại $N$.<br>• Khi đó $(MBC) \\cap (SCD) = CN$. Vì $MN \\parallel AD$ và $M$ là trung điểm $SA$ nên $N$ là trung điểm $SD$ và $MN = \\dfrac{AD}{2}$.<br>• Để $BM \\parallel (SCD)$ thì $BM \\parallel CN$ (do $BM \\subset (MBC)$ và $(MBC) \\cap (SCD) = CN$).<br>• Suy ra tứ giác $BMNC$ là hình bình hành $\\Leftrightarrow BC = MN = \\dfrac{AD}{2} \\Leftrightarrow AD = 2BC \\Rightarrow k = 2$.",
+        reviewHint: "Dùng mặt phẳng phụ $(MBC)$ chứa $BM$ để tìm giao tuyến $CN$ với $(SCD)$, sau đó cho $BM \\parallel CN$."
+      },
+      {
+        id: 22, part: 3, type: "short", level: "Vận dụng cao", skill: "Hình học không gian",
+        question: "Một khối gỗ có các mặt đều là một phần của mặt phẳng với $(ABCD) \\parallel (EFMH)$, $CK \\parallel DH$. Khối gỗ bị hỏng một góc như hình minh họa bên. Bác thợ mộc muốn làm đẹp khối gỗ bằng cách cắt khối gỗ theo mặt phẳng $(\\alpha)$ đi qua điểm $K$ và song song với mặt phẳng $(ABCD)$. Biết $CK = 60\\text{ cm}$, $DH = 96\\text{ cm}$, $BF = 1,2\\text{ m}$. Giả sử $(\\alpha)$ cắt $BF$ tại $I$. Đoạn $BI$ dài bao nhiêu centimét?",
+        svgKey: "svg_q22_wood",
+        correctAnswer: "75",
+        acceptedAnswers: ["75"],
+        explanation: "• Gọi $J = (\\alpha) \\cap DH$. Vì $(\\alpha) \\parallel (ABCD)$ nên hai giao tuyến của chúng với $(CDHK)$ song song nhau: $JK \\parallel CD$.<br>• Mặt khác $CK \\parallel DH \\Rightarrow CK \\parallel DJ$, suy ra $CDJK$ là hình bình hành $\\Rightarrow DJ = CK = 60\\text{ (cm)}$.<br>• Đổi đơn vị: $BF = 1,2\\text{ m} = 120\\text{ cm}$.<br>• Vì ba mặt phẳng $(EFMH), (\\alpha), (ABCD)$ đôi một song song nên theo định lí Thalès trong không gian trên hai cát tuyến $BF$ và $DH$:<br>$\\dfrac{BI}{BF} = \\dfrac{DJ}{DH} \\Rightarrow BI = \\dfrac{DJ \\cdot BF}{DH} = \\dfrac{60 \\cdot 120}{96} = 75\\text{ (cm)}$.",
+        reviewHint: "Nhớ đổi $BF = 1,2\\text{ m} = 120\\text{ cm}$ trước khi áp dụng định lí Thalès trong không gian!"
+      }
+    ];
+
+    // KHÓA CỨNG THỜI GIAN LÀM BÀI 90 PHÚT (5400 GIÂY)
+    const LOCKED_EXAM_SECONDS = 90 * 60;
+
+    let quizUserInfo = { hoTen: "", lop: "", stt: "" };
+    let currentQuestionIndex = 0;
+    let userAnswers = {}; 
+    let timeRemaining = LOCKED_EXAM_SECONDS;
+    let examEndTimestamp = null;
+    let timerInterval = null;
+    let totalScore = 10;
+    let finalQuizScore = 0;
+    let hasSubmitted = false;
+
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const quizInterface = document.getElementById('quiz-interface');
+    const resultsScreen = document.getElementById('results-screen');
+    const startBtn = document.getElementById('start-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const timerDisplay = document.getElementById('timer');
+    const questionGrid = document.getElementById('question-grid');
+    const answersContainer = document.getElementById('answers-container');
+    const progressTextQuiz = document.getElementById('progress-text-quiz');
+    const progressPercentQuiz = document.getElementById('progress-percent-quiz');
+    const progressBarQuiz = document.getElementById('progress-bar-quiz');
+    const sectionHeader = document.getElementById('section-header');
+
+    startBtn.addEventListener('click', () => {
+      const nameInput = document.getElementById('student-name').value.trim();
+      const classInput = document.getElementById('student-class').value.trim();
+      const sttInput = document.getElementById('student-stt').value.trim();
+
+      if (!nameInput || !classInput) {
+        showNotice("Thiếu thông tin thí sinh", "Vui lòng điền đầy đủ Họ và tên cùng Lớp học trước khi bắt đầu làm bài!");
+        return;
+      }
+
+      quizUserInfo.hoTen = nameInput;
+      quizUserInfo.lop = classInput;
+      quizUserInfo.stt = sttInput;
+
+      document.getElementById('disp-name').innerText = quizUserInfo.hoTen;
+      document.getElementById('disp-class').innerText = quizUserInfo.lop;
+      document.getElementById('disp-stt').innerText = quizUserInfo.stt || "Không có";
+      document.getElementById('profile-display').style.display = 'flex';
+
+      welcomeScreen.style.display = 'none';
+      quizInterface.style.display = 'block';
+
+      // Khóa mốc thời gian kết thúc chính xác sau 90 phút tính từ lúc bấm Bắt đầu
+      timeRemaining = LOCKED_EXAM_SECONDS;
+      examEndTimestamp = Date.now() + LOCKED_EXAM_SECONDS * 1000;
+      timerDisplay.innerText = "90:00";
+
+      buildQuestionGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeRemaining = Math.max(0, Math.ceil((examEndTimestamp - Date.now()) / 1000));
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerDisplay.innerText = "00:00";
+          if (!hasSubmitted) {
+            showNotice("Hết thời gian 90 phút", "Đã hết thời gian quy định 90 phút! Hệ thống sẽ tự động thu bài và chấm điểm ngay bây giờ.", () => {
+              autoSubmit();
+            });
+          }
+        } else {
+          const mins = Math.floor(timeRemaining / 60);
+          const secs = timeRemaining % 60;
+          timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+      }, 500);
+    }
+
+    function buildQuestionGrid() {
+      questionGrid.innerHTML = "";
+      questions.forEach((q, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'grid-btn';
+        btn.id = `grid-btn-${index}`;
+        btn.innerText = q.id;
+        btn.addEventListener('click', () => {
+          saveCurrentAnswerState();
+          renderQuestion(index);
+        });
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = questions[index];
+
+      document.querySelectorAll('.grid-btn').forEach(btn => btn.classList.remove('current'));
+      const currentBtn = document.getElementById(`grid-btn-${index}`);
+      if (currentBtn) currentBtn.classList.add('current');
+
+      let partLabel = "";
+      if (q.part === 1) {
+          sectionHeader.innerText = "PHẦN I. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (12 CÂU – 3,0Đ)";
+          partLabel = `Câu ${q.id}`;
+      } else if (q.part === 2) {
+          sectionHeader.innerText = "PHẦN II. CÂU TRẮC NGHIỆM ĐÚNG SAI (4 CÂU – 4,0Đ)";
+          partLabel = `Câu ${q.id} (Phần II – Câu ${q.id - 12})`;
+      } else if (q.part === 3) {
+          sectionHeader.innerText = "PHẦN III. CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN (6 CÂU – 3,0Đ)";
+          partLabel = `Câu ${q.id} (Phần III – Câu ${q.id - 16})`;
+      }
+      sectionHeader.style.display = "inline-block";
+
+      document.getElementById('question-header').innerHTML = `${partLabel} [${q.level}] – ${q.skill}`;
+      document.getElementById('question-text').innerHTML = q.question;
+
+      const imageDiv = document.getElementById('question-image');
+      if (q.svgKey && svgDatabase[q.svgKey]) {
+        imageDiv.innerHTML = svgDatabase[q.svgKey];
+        imageDiv.style.display = 'block';
+      } else {
+        imageDiv.innerHTML = "";
+        imageDiv.style.display = 'none';
+      }
+
+      answersContainer.innerHTML = "";
+
+      if (q.type === "single") {
+        const ul = document.createElement('ul');
+        ul.className = 'options-list';
+        
+        q.options.forEach((opt, optIdx) => {
+          const li = document.createElement('li');
+          li.className = 'option-item';
+          if (userAnswers[q.id] === optIdx) { li.classList.add('selected'); }
+          
+          li.innerHTML = `
+            <input type="radio" name="q-${q.id}" id="opt-${optIdx}" ${userAnswers[q.id] === optIdx ? 'checked' : ''}>
+            <label for="opt-${optIdx}" style="cursor: pointer; width: 100%; display: block;">${opt}</label>
+          `;
+          
+          li.addEventListener('click', () => {
+            userAnswers[q.id] = optIdx;
+            document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+            li.classList.add('selected');
+            li.querySelector('input').checked = true;
+            updateQuizProgress();
+          });
+          
+          ul.appendChild(li);
+        });
+        answersContainer.appendChild(ul);
+
+      } else if (q.type === "tf") {
+        const table = document.createElement('table');
+        table.className = 'tf-table';
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Phát biểu / Khẳng định</th>
+              <th>Lựa chọn trả lời</th>
+            </tr>
+          </thead>
+          <tbody id="tf-rows"></tbody>
+        `;
+        
+        const tbody = table.querySelector('#tf-rows');
+        q.subQuestions.forEach((subQ, subIdx) => {
+          const tr = document.createElement('tr');
+          const ansVal = userAnswers[q.id] ? userAnswers[q.id][subIdx] : null;
+
+          tr.innerHTML = `
+            <td class="statement">${subQ.text}</td>
+            <td>
+              <span class="tf-btn true-btn ${ansVal === 'D' ? 'active' : ''}" data-sub="${subIdx}" data-val="D">Đúng</span>
+              <span class="tf-btn false-btn ${ansVal === 'S' ? 'active' : ''}" data-sub="${subIdx}" data-val="S">Sai</span>
+            </td>
+          `;
+
+          tr.querySelectorAll('.tf-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (!userAnswers[q.id]) { userAnswers[q.id] = {}; }
+              const sIdx = parseInt(btn.getAttribute('data-sub'));
+              const val = btn.getAttribute('data-val');
+
+              tr.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              userAnswers[q.id][sIdx] = val;
+
+              updateQuizProgress();
+            });
+          });
+
+          tbody.appendChild(tr);
+        });
+        answersContainer.appendChild(table);
+
+      } else if (q.type === "short") {
+        const value = userAnswers[q.id] || "";
+        const div = document.createElement('div');
+        div.className = 'short-answer-container';
+        div.innerHTML = `
+          <p style="font-size: 15px; margin-bottom: 8px; font-weight: bold; color: var(--primary-color);">Nhập đáp án số của bạn:</p>
+          <input type="text" class="short-answer-input" id="short-input-${q.id}" value="${value}" placeholder="Nhập kết quả...">
+        `;
+        
+        const input = div.querySelector('input');
+        input.addEventListener('input', (e) => {
+          userAnswers[q.id] = e.target.value.trim();
+          updateQuizProgress();
+        });
+
+        answersContainer.appendChild(div);
+      }
+
+      prevBtn.disabled = index === 0;
+      prevBtn.style.opacity = index === 0 ? "0.5" : "1";
+      
+      if (index === questions.length - 1) {
+        nextBtn.innerText = "Kiểm tra phiếu & Nộp bài";
+        nextBtn.style.backgroundColor = '#F5B400';
+      } else {
+        nextBtn.innerText = "Câu tiếp theo →";
+        nextBtn.style.backgroundColor = "";
+      }
+
+      if (window.MathJax) { MathJax.typesetPromise(); }
+    }
+
+    function saveCurrentAnswerState() {
+      const q = questions[currentQuestionIndex];
+      if (q.type === "short") {
+        const input = document.getElementById(`short-input-${q.id}`);
+        if (input) { userAnswers[q.id] = input.value.trim(); }
+      }
+    }
+
+    function updateQuizProgress() {
+      let completedCount = 0;
+      questions.forEach((q, index) => {
+        const btn = document.getElementById(`grid-btn-${index}`);
+        let answered = false;
+
+        if (q.type === "single" && userAnswers[q.id] !== undefined) {
+          answered = true;
+        } else if (q.type === "tf" && userAnswers[q.id] && Object.keys(userAnswers[q.id]).length === 4) {
+          answered = true;
+        } else if (q.type === "short" && userAnswers[q.id] !== undefined && userAnswers[q.id] !== "") {
+          answered = true;
+        }
+
+        if (answered) {
+          completedCount++;
+          if (btn) btn.classList.add('answered');
+        } else {
+          if (btn) btn.classList.remove('answered');
+        }
+      });
+
+      const percent = Math.round((completedCount / questions.length) * 100);
+      progressTextQuiz.innerText = `${completedCount}/${questions.length}`;
+      progressPercentQuiz.innerText = `${percent}%`;
+      progressBarQuiz.style.width = `${percent}%`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      saveCurrentAnswerState();
+      if (currentQuestionIndex < questions.length - 1) { renderQuestion(currentQuestionIndex + 1); } 
+      else { triggerSubmitConfirm(); }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      saveCurrentAnswerState();
+      if (currentQuestionIndex > 0) { renderQuestion(currentQuestionIndex - 1); }
+    });
+
+    submitBtn.addEventListener('click', () => {
+      saveCurrentAnswerState();
+      triggerSubmitConfirm();
+    });
+
+    function triggerSubmitConfirm() {
+      let missed = [];
+      questions.forEach(q => {
+        if (q.type === "single" && userAnswers[q.id] === undefined) { missed.push(q.id); } 
+        else if (q.type === "tf" && (!userAnswers[q.id] || Object.keys(userAnswers[q.id]).length < 4)) { missed.push(q.id); } 
+        else if (q.type === "short" && (!userAnswers[q.id] || userAnswers[q.id] === "")) { missed.push(q.id); }
+      });
+
+      let msg = "Bạn có chắc chắn muốn nộp bài để tiến hành chấm điểm?";
+      if (missed.length > 0) {
+        msg = `Bạn chưa hoàn thành đầy đủ các câu hỏi: ${missed.join(', ')}.\n\nBạn vẫn muốn nộp bài chứ?`;
+      }
+
+      showConfirm("Xác nhận nộp bài", msg, () => { autoSubmit(); });
+    }
+
+    function autoSubmit() {
+      if (hasSubmitted) return;
+      hasSubmitted = true;
+      clearInterval(timerInterval);
+      calculateScore();
+      submitResult();
+      displayResults();
+    }
+
+    // CHẤM ĐIỂM CHUẨN CẤU TRÚC 2025 (TỔNG 10,00 ĐIỂM CHO 22 CÂU):
+    // Phần I (12 câu): 0,25đ/câu = 3,00đ
+    // Phần II (4 câu Đ/S): 1 ý = 0,1đ | 2 ý = 0,25đ | 3 ý = 0,5đ | 4 ý = 1,0đ = 4,00đ
+    // Phần III (6 câu TLN): 0,5đ/câu = 3,00đ
+    function calculateScore() {
+      finalQuizScore = 0;
+      
+      questions.forEach(q => {
+        q.isCorrect = false; 
+        
+        if (q.type === "single") {
+          if (userAnswers[q.id] === q.correctAnswer) {
+            finalQuizScore += 0.25;
+            q.isCorrect = true;
+          }
+        } else if (q.type === "tf") {
+          let correctSubsCount = 0;
+          const answers = userAnswers[q.id] || {};
+          
+          q.subQuestions.forEach((subQ, idx) => {
+            if (answers[idx] === subQ.correctAnswer) { correctSubsCount++; }
+          });
+
+          q.correctSubsCount = correctSubsCount; 
+          
+          if (correctSubsCount === 1) { finalQuizScore += 0.1; } 
+          else if (correctSubsCount === 2) { finalQuizScore += 0.25; } 
+          else if (correctSubsCount === 3) { finalQuizScore += 0.5; } 
+          else if (correctSubsCount === 4) { finalQuizScore += 1.0; q.isCorrect = true; }
+        } else if (q.type === "short") {
+          const uRaw = (userAnswers[q.id] || "").toString().trim().toLowerCase().replace(/\s+/g, '');
+          const uNorm = uRaw.replace(/,/g, '.');
+          const accepted = (q.acceptedAnswers || [q.correctAnswer]).map(a => a.toLowerCase().replace(/\s+/g, ''));
+          
+          if ((accepted.includes(uRaw) || accepted.includes(uNorm)) && uRaw !== "") {
+            finalQuizScore += 0.5;
+            q.isCorrect = true;
+          }
+        }
+      });
+
+      finalQuizScore = Math.round(finalQuizScore * 100) / 100;
+    }
+
+    function submitResult() {
+      const timestamp = new Date().toLocaleString("vi-VN");
+      const payload = {
+        timestamp: timestamp,
+        hoTen: quizUserInfo.hoTen || "Không có",
+        lop: quizUserInfo.lop || "Không có",
+        stt: quizUserInfo.stt || "",
+        diem: finalQuizScore,
+        tongDiem: totalScore,
+        tenGame: "DE CK1 TOAN 11 - MARIE CURIE MA 111 (90 PHUT)"
+      };
+
+      const url = "https://script.google.com/macros/s/AKfycbxKGYC7AKG9TBL7EOqO_VB5hXV2-JYvzA2u2VG-g2z7Zg57KodaOMeseM1LS6vh4K08Ng/exec";
+
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        console.log("Đã đồng bộ kết quả lên Google Sheet!");
+      }).catch((err) => {
+        console.error("Lỗi đồng bộ Google Sheet:", err);
+      });
+    }
+
+    function displayResults() {
+      quizInterface.style.display = 'none';
+      document.getElementById('profile-display').style.display = 'none';
+      resultsScreen.style.display = 'block';
+
+      document.getElementById('score').innerText = finalQuizScore.toFixed(2);
+      document.getElementById('res-name').innerText = quizUserInfo.hoTen;
+      document.getElementById('res-class').innerText = quizUserInfo.lop;
+
+      let completedCount = 0;
+      let completelyCorrectCount = 0;
+      questions.forEach(q => {
+        if (q.type === "single" && userAnswers[q.id] !== undefined) completedCount++;
+        else if (q.type === "tf" && userAnswers[q.id] && Object.keys(userAnswers[q.id]).length > 0) completedCount++;
+        else if (q.type === "short" && userAnswers[q.id] !== undefined && userAnswers[q.id] !== "") completedCount++;
+        if (q.isCorrect) completelyCorrectCount++;
+      });
+
+      document.getElementById('res-answered').innerText = `${completedCount} / ${questions.length} câu`;
+      const accuracy = Math.round((completelyCorrectCount / questions.length) * 100);
+      document.getElementById('res-accuracy').innerText = `${accuracy}%`;
+
+      let rating = "";
+      if (finalQuizScore >= 9) { rating = "Xuất sắc (Làm chủ trọn vẹn Toán 11 CK1!)"; } 
+      else if (finalQuizScore >= 7) { rating = "Khá - Tốt (Làm bài rất ổn)"; } 
+      else if (finalQuizScore >= 5) { rating = "Đạt (Cần rèn thêm các câu vận dụng)"; } 
+      else { rating = "Cần ôn tập lại các chuyên đề cơ bản Toán 11"; }
+      document.getElementById('rating').innerText = `Xếp loại: ${rating}`;
+
+      const skillsAnalysis = {};
+      questions.forEach(q => {
+        if (!skillsAnalysis[q.skill]) { skillsAnalysis[q.skill] = { total: 0, correct: 0 }; }
+        skillsAnalysis[q.skill].total++;
+        if (q.isCorrect) { skillsAnalysis[q.skill].correct++; }
+      });
+
+      const listContainer = document.getElementById('analysis-list');
+      listContainer.innerHTML = "";
+      
+      let weakestSkill = "";
+      let minAcc = 1.0;
+      const weakSkillsList = [];
+
+      for (const [skillName, stats] of Object.entries(skillsAnalysis)) {
+        const acc = stats.correct / stats.total;
+        const isWeak = acc < 0.6;
+        if (isWeak) weakSkillsList.push(skillName);
+        if (acc < minAcc) { minAcc = acc; weakestSkill = skillName; }
+
+        const item = document.createElement('div');
+        item.className = `analysis-item ${isWeak ? 'weak' : 'strong'}`;
+        item.innerHTML = `
+          <span>${skillName}</span>
+          <span>Đúng hoàn toàn ${stats.correct}/${stats.total} câu (${Math.round(acc*100)}%) ${isWeak ? '(&darr; Cần ôn lại)' : '(&check; Đạt)'}</span>
+        `;
+        listContainer.appendChild(item);
+      }
+
+      const tipsContent = document.getElementById('tips-content');
+      if (weakSkillsList.length > 0) {
+        tipsContent.innerHTML = `
+          <p>Qua thống kê bài làm Đề thi Cuối kì 1 Toán 11 (Mã đề 111), bạn nên tập trung củng cố thêm các chuyên đề sau:</p>
+          <ul style="margin: 8px 0 12px 20px; font-weight: bold; color: var(--danger-color);">
+            ${weakSkillsList.map(s => `<li>- ${s}</li>`).join('')}
+          </ul>
+          <p><b>Đề xuất ôn tập:</b> Hãy đọc kỹ lời giải chi tiết bên dưới, đặc biệt chú trọng chuyên đề <i>${weakestSkill}</i> trước khi bước vào kỳ thi chính thức.</p>
+        `;
+      } else {
+        tipsContent.innerHTML = `
+          <p style="color: var(--success-color); font-weight: bold;">&check; Quá xuất sắc! Bạn đã hoàn thành trọn vẹn 22 câu hỏi Đề thi Cuối kì 1 Toán 11 (Mã đề 111) với phong độ rất ấn tượng.</p>
+          <p style="margin-top: 5px;">Hãy tiếp tục giữ vững phong độ này cho kỳ kiểm tra cuối học kì 1 sắp tới nhé!</p>
+        `;
+      }
+
+      buildDetailedReview();
+      if (window.MathJax) { MathJax.typesetPromise(); }
+    }
+
+    function buildDetailedReview() {
+      const container = document.getElementById('review-cards-container');
+      container.innerHTML = "";
+
+      questions.forEach((q) => {
+        const card = document.createElement('div');
+        const isCorrect = q.isCorrect;
+        card.className = `review-question-card ${isCorrect ? 'correct-card' : 'incorrect-card'}`;
+
+        let userAnsLabel = "";
+        if (q.type === "single") {
+          userAnsLabel = userAnswers[q.id] !== undefined ? q.options[userAnswers[q.id]] : "Chưa chọn";
+        } else if (q.type === "tf") {
+          const uTF = userAnswers[q.id] || {};
+          const parts = [];
+          q.subQuestions.forEach((sub, sIdx) => {
+            parts.push(`[Ý ${String.fromCharCode(97+sIdx)}: ${uTF[sIdx] === 'D' ? 'Đúng' : (uTF[sIdx] === 'S' ? 'Sai' : 'Chưa chọn')}]`);
+          });
+          userAnsLabel = parts.join(' ');
+        } else if (q.type === "short") {
+          userAnsLabel = userAnswers[q.id] !== undefined && userAnswers[q.id] !== "" ? userAnswers[q.id] : "Chưa trả lời";
+        }
+
+        let correctAnsLabel = "";
+        if (q.type === "single") {
+          correctAnsLabel = q.options[q.correctAnswer];
+        } else if (q.type === "tf") {
+          const parts = [];
+          q.subQuestions.forEach((sub, sIdx) => {
+            parts.push(`[Ý ${String.fromCharCode(97+sIdx)}: ${sub.correctAnswer === 'D' ? 'Đúng' : 'Sai'}]`);
+          });
+          correctAnsLabel = parts.join(' ');
+        } else if (q.type === "short") {
+          correctAnsLabel = q.correctAnswer;
+        }
+
+        let partTag = q.part === 1 ? `Câu ${q.id} (Phần I)` : (q.part === 2 ? `Câu ${q.id} (Phần II – Câu ${q.id - 12})` : `Câu ${q.id} (Phần III – Câu ${q.id - 16})`);
+
+        card.innerHTML = `
+          <span class="status-badge ${isCorrect ? 'correct' : 'incorrect'}">
+            ${isCorrect ? 'ĐÚNG' : (q.type === 'tf' ? `ĐÚNG ${q.correctSubsCount}/4 Ý` : 'SAI / THIẾU')}
+          </span>
+          <div style="font-weight: bold; color: var(--primary-color); margin-bottom: 8px;">
+            ${partTag} [${q.level}] – ${q.skill}
+          </div>
+          <div style="font-size: 16px; margin-bottom: 15px;">
+            ${q.question}
+          </div>
+          
+          ${q.svgKey ? `<div style="text-align: center; margin: 10px 0;">${svgDatabase[q.svgKey]}</div>` : ''}
+
+          <div style="font-size: 14px; margin-bottom: 5px;">
+            <b>Đã chọn / nhập:</b> <span style="color: ${isCorrect ? 'var(--success-color)' : 'var(--danger-color)'}; font-weight: bold;">${userAnsLabel}</span>
+          </div>
+          <div style="font-size: 14px; margin-bottom: 12px;">
+            <b>Đáp án chuẩn:</b> <span style="color: var(--success-color); font-weight: bold;">${correctAnsLabel}</span>
+          </div>
+
+          <div class="explanation-box">
+            <b>Lời giải chi tiết:</b><br>
+            ${q.explanation}
+          </div>
+
+          <div class="review-hint-box">
+            <b>Gợi ý tự ôn tập:</b><br>
+            ${q.reviewHint}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
